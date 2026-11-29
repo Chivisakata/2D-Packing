@@ -202,3 +202,29 @@
   font-weight: 700;
   color: #0f172a;
 }
+
+.history-action-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-delete-history {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+  line-height: 1;
+}
+
+.btn-delete-history:hover {
+  color: #dc2626;
+  background-color: #fef2f2;
+  transform: scale(1.15);
+}

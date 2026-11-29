@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { getUserHistoriesApi } from '../services/apiService';
 import { usePacking } from '../context/PackingContext';
+import { getUserHistoriesApi, deleteHistoryApi } from '../services/apiService';
 import './History.css';
 
 export default function History() {
@@ -32,6 +32,16 @@ export default function History() {
     handleLoadHistory(history);
     showToast('Đã khôi phục sơ đồ cắt từ lịch sử!', 'success');
     navigate('/');
+  };
+
+  const handleDelete = async (historyId) => {
+    try {
+      await deleteHistoryApi(historyId);
+      setHistories((prev) => prev.filter((h) => h.historyId !== historyId));
+      showToast('Đã xóa lịch sử cắt thành công!', 'success');
+    } catch (err) {
+      showToast(err.message || 'Không thể xóa lịch sử!', 'error');
+    }
   };
 
   if (loading) {
@@ -78,13 +88,23 @@ export default function History() {
                     <td className="history-row-count">{h.items.length} loại</td>
                     <td className="history-row-placed">{h.placedBoxes.length} hình</td>
                     <td className="history-col-center">
-                      <button
-                        type="button"
-                        className="btn-restore"
-                        onClick={() => handleRestore(h)}
-                      >
-                        Tải lại sơ đồ
-                      </button>
+                      <div className="history-action-group">
+                        <button
+                          type="button"
+                          className="btn-restore"
+                          onClick={() => handleRestore(h)}
+                        >
+                          Tải lại sơ đồ
+                        </button>
+                        <button
+                          type="button"
+                          className="btn-delete-history"
+                          onClick={() => handleDelete(h.historyId)}
+                          title="Xóa lịch sử này"
+                        >
+                          ✕
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}

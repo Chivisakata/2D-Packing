@@ -166,6 +166,15 @@ export async function saveHistoryApi(userId, title, inputData, resultData) {
   return data;
 }
 
+export async function deleteHistoryApi(historyId) {
+  const response = await fetch(`${API_BASE_URL}/History/${historyId}`, {
+    method: 'DELETE'
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.message || 'Xóa lịch sử thất bại!');
+  return data;
+}
+
 export async function getUserHistoriesApi(userId) {
   const response = await fetch(`${API_BASE_URL}/History/user/${userId}`);
   const data = await response.json();
