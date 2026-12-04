@@ -111,25 +111,33 @@ const login = useCallback((user) => {
   }, [items, containers, strategy, sawKerf, showToast]);
 
   const handleSaveHistory = useCallback(async () => {
-    if (!userSession?.userId) {
-      showToast('Bạn cần đăng nhập để lưu kết quả!', 'warning');
-      return;
-    }
+  if (!userSession?.userId) {
+    showToast('Bạn cần đăng nhập để lưu kết quả!', 'warning');
+    return;
+  }
 
-    try {
-      const now = new Date();
-      const title = `Sơ đồ cắt phôi ngày ${now.toLocaleDateString('vi-VN')} ${now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`;
-      await saveHistoryApi(
-        userSession.userId,
-        title,
-        { items, containers, strategy, sawKerf: Number(sawKerf) || 0 },
-        { placedBoxes, containers: activeContainers }
-      );
-      showToast('Đã lưu lịch sử cắt thành công!', 'success');
-    } catch (err) {
-      showToast(`Không thể lưu kết quả: ${err.message}`, 'error');
-    }
-  }, [userSession, items, containers, strategy, sawKerf, placedBoxes, activeContainers, showToast]);
+  try {
+    const now = new Date();
+    const title = `Sơ đồ cắt phôi ngày ${now.toLocaleDateString('vi-VN')} ${now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`;
+
+    // Tráo ngược lại kích thước gốc cho các chi tiết đã xoay để khớp với format gốc từ API
+    const rawPlacedBoxes = placedBoxes.map((box) =>
+      box.isRotated
+        ? { ...box, width: box.height, height: box.width }
+        : box
+    );
+
+    await saveHistoryApi(
+      userSession.userId,
+      title,
+      { items, containers, strategy, sawKerf: Number(sawKerf) || 0 },
+      { placedBoxes: rawPlacedBoxes, containers: activeContainers }
+    );
+    showToast('Đã lưu lịch sử cắt thành công!', 'success');
+  } catch (err) {
+    showToast(`Không thể lưu kết quả: ${err.message}`, 'error');
+  }
+}, [userSession, items, containers, strategy, sawKerf, placedBoxes, activeContainers, showToast]);
 
   const handleLoadHistory = useCallback((history) => {
     setItems(history.items);
