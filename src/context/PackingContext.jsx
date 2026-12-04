@@ -3,6 +3,7 @@ import { DEFAULT_SHAPE, SHAPE_CONFIG } from '../constants/shapes';
 import { calculateLayoutApi, saveHistoryApi } from '../services/apiService';
 
 const PackingContext = createContext(null);
+// Tạo một context để chia sẻ trạng thái và hàm xử lý giữa các component trong ứng dụng đóng gói 2D.
 
 const createDefaultItems = () => [
   {
@@ -20,6 +21,7 @@ const createDefaultContainers = () => [
 const expandContainers = (list = []) => {
   const expanded = [];
   let sheetIdCounter = 1;
+  //Tạo mảng để chứa từng tấm phôi riêng lẻ
 
   list.forEach((c) => {
     const qty = Number(c.quantity) || 1;
@@ -37,6 +39,7 @@ const expandContainers = (list = []) => {
       });
     }
   });
+  //duyệt qua từng tấm phôi và nhân số lượng tấm riêng lẻ dựa trên số lượng
 
   return expanded;
 };
@@ -52,6 +55,8 @@ export function PackingProvider({ children }) {
       return null;
     }
   });
+  //cho đoạn khởi tạo session từ localStorage để giữ trạng thái đăng nhập của người dùng khi tải lại trang
+  //đặt chúng vào useState để React quản lý trạng thái của chúng và không bị gọi lại khi component re-render
 
   const [toast, setToast] = useState(null);
   const [items, setItems] = useState(createDefaultItems);
@@ -67,15 +72,16 @@ export function PackingProvider({ children }) {
     setTimeout(() => setToast(null), 3000);
   }, []);
 
-  const login = useCallback((user) => {
+const login = useCallback((user) => {
     localStorage.setItem('userSession', JSON.stringify(user));
     setUserSession(user);
-  }, []);
-
+    showToast('Đăng nhập thành công!', 'success');
+  }, [showToast]);
   const logout = useCallback(() => {
     localStorage.removeItem('userSession');
     setUserSession(null);
-  }, []);
+    showToast('Đăng xuất thành công!', 'success');
+  }, [showToast]);
 
   const handleReset = useCallback(() => {
     setItems(createDefaultItems());

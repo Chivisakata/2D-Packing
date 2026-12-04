@@ -57,6 +57,7 @@ export default function OptimizationOptions() {
         <div className="options-list">
           {STRATEGIES.map((opt) => {
             const isSelected = strategy === opt.id;
+            //Tạo biến isSelected để làm nổi bật phương án được chọn
             return (
               <label key={opt.id} className={`option-item ${isSelected ? 'active' : ''}`}>
                 <input

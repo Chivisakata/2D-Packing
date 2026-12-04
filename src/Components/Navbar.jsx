@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+//dùng link thay cho <a> vì a ép trình duyệt tải lại toàn bộ trang web còn link chỉ đổi URL và render lại component tương ứng
 import { usePacking } from '../context/PackingContext';
 import './Navbar.css';
 
@@ -11,10 +12,10 @@ export default function Navbar() {
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setShowDropdown(false);
+        setShowDropdown(false);//nếu dropdownRef có giá trị và click ra ngoài dropdown thì setShowDropdown = false để ẩn dropdown
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('mousedown', handleClickOutside); //mỗi lần nhấn chuột gọi handleClickOutside
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
@@ -23,7 +24,7 @@ export default function Navbar() {
     setShowDropdown(false);
   };
 
-  const username = userSession?.email ? userSession.email.split('@')[0] : '';
+  const username = userSession?.email ? userSession.email.split('@')[0] : '';//cắt chuỗi email trước dấu @ để lấy username nếu userSession có giá trị và có email, nếu không thì username là chuỗi rỗng
 
   return (
     <nav className="navbar">

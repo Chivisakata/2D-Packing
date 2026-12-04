@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom'; //chờ api báo đăng nhập thành công mới chuyển hướng
 import { loginApi } from '../services/apiService';
 import { usePacking } from '../context/PackingContext';
 import './Auth.css';

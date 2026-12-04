@@ -10,16 +10,21 @@ export default function ItemsTable() {
     setItems([
       ...items,
       {
+        //cú pháp ... gỡ bỏ lớp bọc bên ngoài
+        //lấy toàn bộ mảng cũ và thêm 1 phần tử mới vào cuối mảng
         id: Date.now(),
         shape: DEFAULT_SHAPE,
         dimensions: { ...SHAPE_CONFIG[DEFAULT_SHAPE].defaultDimensions },
         quantity: 5
+        //tạo ra bản sao độc lập của tượng mặc định là hình chữ nhật để không trỏ trùng một đối tượng
       }
+      //không dùng push vì push sẽ thay đổi mảng cũ, React không nhận ra sự thay đổi
     ]);
   };
 
   const handleDeleteItem = (id) => {
     setItems(items.filter((item) => item.id !== id));
+    //lọc ra tất cả các phần tử có id khác với id được truyền vào, tức là xóa phần tử có id đó
   };
 
   const handleShapeChange = (id, newShape) => {
@@ -29,28 +34,36 @@ export default function ItemsTable() {
         item.id === id
           ? { ...item, shape: newShape, dimensions: { ...config.defaultDimensions } }
           : item
+          //nếu id trùng thì thay đổi shape và dimensions, còn không thì giữ nguyên
       )
     );
   };
 
   const handleDimensionChange = (id, key, value) => {
     if (value !== '' && !/^\d*\.?\d{0,2}$/.test(value)) return;
+    //id = id của item, key = w/h/d/a/rx/ry, value = giá trị mới
+    // d*: Phần nguyên — cho phép 0 hoặc nhiều chữ số (0–9)
+    // .?: Dấu chấm thập phân — dấu chấm \. có thể xuất hiện 0 hoặc 1 lần
+    // d{0,2}: Phần thập phân — sau dấu chấm chỉ được phép nhập từ 0 đến tối đa 2 chữ số  
 
     setItems(
       items.map((item) =>
         item.id === id
           ? { ...item, dimensions: { ...item.dimensions, [key]: value } }
           : item
+          //dùng [key] thay vì key để lấy giá trị bên trong của key, nếu dùng key thì sẽ tạo ra 1 thuộc tính mới tên là key
       )
     );
   };
 
+  //rời khỏi ô nhập liệu
   const handleDimensionBlur = (id, key, value) => {
+    //chuyển thành số thực vì thẻ input luôn trả về chuỗi
     const parsed = parseFloat(value);
     const validValue = !isNaN(parsed) && parsed > 0
       ? Math.round(parsed * 100) / 100
       : 1;
-
+    //nếu là số và lớn hơn 0 thì làm tròn đến 2 chữ số thập phân, còn không thì gán giá trị mặc định là 1
     setItems(
       items.map((item) =>
         item.id === id
@@ -64,7 +77,8 @@ export default function ItemsTable() {
     setItems(
       items.map((item) => {
         if (item.id !== id) return item;
-        const parsed = qty === '' ? '' : Math.max(1, Number(qty));
+        //chuyển thành số nguyên, nếu là chuỗi rỗng thì giữ nguyên, nếu là số âm thì gán giá trị là 1
+        const parsed = qty === '' ? '' : Math.max(1, Math.floor(Number(qty)));
         return { ...item, quantity: parsed };
       })
     );
@@ -74,6 +88,8 @@ export default function ItemsTable() {
     const config = SHAPE_CONFIG[item.shape] || SHAPE_CONFIG[DEFAULT_SHAPE];
 
     return (
+      //dùng fragment để không tạo ra thẻ div thừa, tránh ảnh hưởng đến layout
+      //render đúng ô nhập liêu cho từng hình
       <div className="flex-center">
         {config.fields.map((field) => (
           <React.Fragment key={field.key}>

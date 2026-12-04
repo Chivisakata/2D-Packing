@@ -237,28 +237,6 @@ This section contains the contents of the repository's files.
   color: #3b82f6;
 }
 
-.terms-group {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.625rem;
-  margin-top: 0.25rem;
-}
-
-.terms-checkbox {
-  width: 18px;
-  height: 18px;
-  margin-top: 2px;
-  accent-color: #3b82f6;
-  cursor: pointer;
-}
-
-.terms-label {
-  font-size: 0.8rem;
-  color: #475569;
-  line-height: 1.4;
-  cursor: pointer;
-}
-
 .btn-auth-submit {
   width: 100%;
   height: 48px;
@@ -305,213 +283,6 @@ This section contains the contents of the repository's files.
 .link-item:hover {
   color: #1d4ed8;
   text-decoration: underline;
-}
-</file>
-
-<file path="src/Components/History.css">
-/* ==========================================
-   GIAO DIỆN LỊCH SỬ CẮT PHÔI (HISTORY PAGE)
-   ========================================== */
-.history-loading {
-  text-align: center;
-  padding: 3rem;
-  font-size: 1.2rem;
-  color: #475569;
-}
-
-.history-container {
-  max-width: 1200px;
-  margin: 2rem auto;
-  padding: 0 1rem;
-  width: 100%;
-}
-
-.history-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.5rem;
-}
-
-.history-title {
-  font-size: 1.75rem;
-  font-weight: 800;
-  color: #0f172a;
-  margin: 0;
-}
-
-.history-empty {
-  background: #ffffff;
-  padding: 2.5rem;
-  border-radius: 12px;
-  text-align: center;
-  border: 1px solid #e2e8f0;
-  color: #64748b;
-}
-
-.history-table-card {
-  background: #ffffff;
-  border-radius: 12px;
-  border: 1px solid #e2e8f0;
-  overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-}
-
-.history-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.history-table thead tr {
-  background: #f8fafc;
-  border-bottom: 1px solid #e2e8f0;
-  text-align: left;
-  font-size: 0.85rem;
-  color: #475569;
-  text-transform: uppercase;
-}
-
-.history-table th {
-  padding: 12px 16px;
-}
-
-.history-table td {
-  padding: 14px 16px;
-}
-
-.history-col-center {
-  text-align: center;
-}
-
-.history-col-stt {
-  width: 60px;
-  text-align: center;
-}
-
-.history-col-sheets {
-  width: 130px;
-  text-align: center;
-}
-
-.history-col-types {
-  width: 140px;
-  text-align: center;
-}
-
-.history-col-placed {
-  width: 130px;
-  text-align: center;
-}
-
-.history-col-action {
-  width: 160px;
-  text-align: center;
-}
-
-.history-row {
-  border-bottom: 1px solid #f1f5f9;
-  transition: background-color 0.15s ease;
-}
-
-.history-row:hover {
-  background-color: #f8fafc;
-}
-
-.history-stt {
-  text-align: center;
-  font-weight: 700;
-  color: #64748b;
-  font-size: 0.9rem;
-}
-
-.history-row-title {
-  font-weight: 700;
-  color: #0f172a;
-  font-size: 0.95rem;
-  margin-bottom: 2px;
-}
-
-.history-row-date {
-  font-size: 0.8rem;
-  color: #94a3b8;
-}
-
-.history-row-count {
-  text-align: center;
-  font-weight: 600;
-  color: #334155;
-  font-size: 0.9rem;
-}
-
-.history-row-placed {
-  text-align: center;
-  font-weight: 800;
-  color: #334155;
-  font-size: 0.95rem;
-}
-
-.btn-restore {
-  padding: 6px 14px;
-  background-color: #3b82f6;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  font-weight: 700;
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.btn-restore:hover {
-  background-color: #2563eb;
-}
-
-.history-pagination {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 1.25rem;
-}
-
-.history-pagination-info {
-  font-size: 0.875rem;
-  color: #64748b;
-  font-weight: 500;
-}
-
-.history-pagination-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.btn-page {
-  padding: 6px 14px;
-  border-radius: 6px;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #334155;
-  font-weight: 600;
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.btn-page:hover:not(:disabled) {
-  background: #f8fafc;
-}
-
-.btn-page:disabled {
-  background: #f1f5f9;
-  color: #94a3b8;
-  cursor: not-allowed;
-}
-
-.history-page-indicator {
-  padding: 0 8px;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #0f172a;
 }
 </file>
 
@@ -723,6 +494,239 @@ export default function Contact() {
 }
 </file>
 
+<file path="src/Components/History.css">
+/* ==========================================
+   GIAO DIỆN LỊCH SỬ CẮT PHÔI (HISTORY PAGE)
+   ========================================== */
+.history-loading {
+  text-align: center;
+  padding: 3rem;
+  font-size: 1.2rem;
+  color: #475569;
+}
+
+.history-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  width: 100%;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.history-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+
+.history-empty {
+  background: #ffffff;
+  padding: 2.5rem;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+}
+
+.history-table-card {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.history-table thead tr {
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  font-size: 0.85rem;
+  color: #475569;
+  text-transform: uppercase;
+}
+
+.history-table th {
+  padding: 12px 16px;
+}
+
+.history-table td {
+  padding: 14px 16px;
+}
+
+.history-col-center {
+  text-align: center;
+}
+
+.history-col-stt {
+  width: 60px;
+  text-align: center;
+}
+
+.history-col-sheets {
+  width: 130px;
+  text-align: center;
+}
+
+.history-col-types {
+  width: 140px;
+  text-align: center;
+}
+
+.history-col-placed {
+  width: 130px;
+  text-align: center;
+}
+
+.history-col-action {
+  width: 160px;
+  text-align: center;
+}
+
+.history-row {
+  border-bottom: 1px solid #f1f5f9;
+  transition: background-color 0.15s ease;
+}
+
+.history-row:hover {
+  background-color: #f8fafc;
+}
+
+.history-stt {
+  text-align: center;
+  font-weight: 700;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.history-row-title {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+}
+
+.history-row-date {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.history-row-count {
+  text-align: center;
+  font-weight: 600;
+  color: #334155;
+  font-size: 0.9rem;
+}
+
+.history-row-placed {
+  text-align: center;
+  font-weight: 800;
+  color: #334155;
+  font-size: 0.95rem;
+}
+
+.btn-restore {
+  padding: 6px 14px;
+  background-color: #3b82f6;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-restore:hover {
+  background-color: #2563eb;
+}
+
+.history-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.25rem;
+}
+
+.history-pagination-info {
+  font-size: 0.875rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.history-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-page {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-page:hover:not(:disabled) {
+  background: #f8fafc;
+}
+
+.btn-page:disabled {
+  background: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.history-page-indicator {
+  padding: 0 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.history-action-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-delete-history {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+  line-height: 1;
+}
+
+.btn-delete-history:hover {
+  color: #dc2626;
+  background-color: #fef2f2;
+  transform: scale(1.15);
+}
+</file>
+
 <file path="src/Components/PreviewPanel.css">
 /* ==========================================
    KHUNG HIỂN THỊ SƠ ĐỒ CẮT (PREVIEW PANEL)
@@ -865,6 +869,7 @@ import { DEFAULT_SHAPE, SHAPE_CONFIG } from '../constants/shapes';
 import { calculateLayoutApi, saveHistoryApi } from '../services/apiService';
 
 const PackingContext = createContext(null);
+// Tạo một context để chia sẻ trạng thái và hàm xử lý giữa các component trong ứng dụng đóng gói 2D.
 
 const createDefaultItems = () => [
   {
@@ -882,6 +887,7 @@ const createDefaultContainers = () => [
 const expandContainers = (list = []) => {
   const expanded = [];
   let sheetIdCounter = 1;
+  //Tạo mảng để chứa từng tấm phôi riêng lẻ
 
   list.forEach((c) => {
     const qty = Number(c.quantity) || 1;
@@ -899,6 +905,7 @@ const expandContainers = (list = []) => {
       });
     }
   });
+  //duyệt qua từng tấm phôi và nhân số lượng tấm riêng lẻ dựa trên số lượng
 
   return expanded;
 };
@@ -914,6 +921,8 @@ export function PackingProvider({ children }) {
       return null;
     }
   });
+  //cho đoạn khởi tạo session từ localStorage để giữ trạng thái đăng nhập của người dùng khi tải lại trang
+  //đặt chúng vào useState để React quản lý trạng thái của chúng và không bị gọi lại khi component re-render
 
   const [toast, setToast] = useState(null);
   const [items, setItems] = useState(createDefaultItems);
@@ -929,15 +938,16 @@ export function PackingProvider({ children }) {
     setTimeout(() => setToast(null), 3000);
   }, []);
 
-  const login = useCallback((user) => {
+const login = useCallback((user) => {
     localStorage.setItem('userSession', JSON.stringify(user));
     setUserSession(user);
-  }, []);
-
+    showToast('Đăng nhập thành công!', 'success');
+  }, [showToast]);
   const logout = useCallback(() => {
     localStorage.removeItem('userSession');
     setUserSession(null);
-  }, []);
+    showToast('Đăng xuất thành công!', 'success');
+  }, [showToast]);
 
   const handleReset = useCallback(() => {
     setItems(createDefaultItems());
@@ -1130,17 +1140,19 @@ export async function exportLayoutToPdf({ element, sheetW, sheetH, sheetName, gr
 </file>
 
 <file path="src/main.jsx">
-import { StrictMode } from 'react'
+import { StrictMode } from 'react' // trình kiểm tra lỗi của react khi đóng gói tự mất
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
+import { BrowserRouter } from 'react-router-dom' // Thư viện quản lý routing trong ứng dụng React chặn trình duyệt làm mới trang
+
 import './index.css'
 import App from './App.jsx'
-
+// Lấy phần tử theo id và render ứng dụng React vào đó
 createRoot(document.getElementById('root')).render(
   <StrictMode>
+    {/* Bọc toàn bộ ứng dụng trong BrowserRouter để quản lý routing */}
     <BrowserRouter>
-      <App />
-    </BrowserRouter>
+      <App /> {/* các hàm đều được gọi ra dưới dạng thẻ đóng */}
+    </BrowserRouter> 
   </StrictMode>,
 )
 </file>
@@ -1660,140 +1672,9 @@ export default function Footer() {
 }
 </file>
 
-<file path="src/Components/History.jsx">
-import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { getUserHistoriesApi } from '../services/apiService';
-import { usePacking } from '../context/PackingContext';
-import './History.css';
-
-export default function History() {
-  const { userSession, handleLoadHistory, showToast } = usePacking();
-  const [histories, setHistories] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(1);
-  const pageSize = 20;
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    if (!userSession?.userId) {
-      showToast('Vui lòng đăng nhập để xem lịch sử!', 'warning');
-      navigate('/login');
-      return;
-    }
-
-    getUserHistoriesApi(userSession.userId)
-      .then(setHistories)
-      .catch(() => {
-        showToast('Không thể tải danh sách lịch sử!', 'error');
-        setHistories([]);
-      })
-      .finally(() => setLoading(false));
-  }, [userSession, navigate, showToast]);
-
-  const handleRestore = (history) => {
-    handleLoadHistory(history);
-    showToast('Đã khôi phục sơ đồ cắt từ lịch sử!', 'success');
-    navigate('/');
-  };
-
-  if (loading) {
-    return <div className="history-loading">Đang tải lịch sử...</div>;
-  }
-
-  const totalItems = histories.length;
-  const totalPages = Math.ceil(totalItems / pageSize) || 1;
-  const startIndex = (currentPage - 1) * pageSize;
-  const currentHistories = histories.slice(startIndex, startIndex + pageSize);
-
-  return (
-    <div className="history-container">
-      <div className="history-header">
-        <h1 className="history-title">Lịch Sử Cắt Phôi</h1>
-      </div>
-
-      {histories.length === 0 ? (
-        <div className="history-empty">
-          Chưa có lịch sử cắt nào được lưu.
-        </div>
-      ) : (
-        <>
-          <div className="history-table-card">
-            <table className="history-table">
-              <thead>
-                <tr>
-                  <th className="history-col-stt">STT</th>
-                  <th>Thời gian</th>
-                  <th className="history-col-sheets">Tấm phôi</th>
-                  <th className="history-col-types">Loại chi tiết</th>
-                  <th className="history-col-placed">Số hình đã xếp</th>
-                  <th className="history-col-action"></th>
-                </tr>
-              </thead>
-              <tbody>
-                {currentHistories.map((h, index) => (
-                  <tr key={h.historyId || index} className="history-row">
-                    <td className="history-stt">{startIndex + index + 1}</td>
-                    <td>
-                      <div className="history-row-title">{h.title}</div>
-                    </td>
-                    <td className="history-row-count">{h.containers.length} tấm</td>
-                    <td className="history-row-count">{h.items.length} loại</td>
-                    <td className="history-row-placed">{h.placedBoxes.length} hình</td>
-                    <td className="history-col-center">
-                      <button
-                        type="button"
-                        className="btn-restore"
-                        onClick={() => handleRestore(h)}
-                      >
-                        Tải lại sơ đồ
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="history-pagination">
-            <span className="history-pagination-info">
-              Hiển thị {startIndex + 1} - {Math.min(startIndex + pageSize, totalItems)} / tổng {totalItems} lịch sử
-            </span>
-
-            <div className="history-pagination-controls">
-              <button
-                type="button"
-                className="btn-page"
-                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                disabled={currentPage === 1}
-              >
-                &laquo; Trang trước
-              </button>
-
-              <span className="history-page-indicator">
-                Trang {currentPage} / {totalPages}
-              </span>
-
-              <button
-                type="button"
-                className="btn-page"
-                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                disabled={currentPage === totalPages}
-              >
-                Trang tiếp &raquo;
-              </button>
-            </div>
-          </div>
-        </>
-      )}
-    </div>
-  );
-}
-</file>
-
 <file path="src/Components/Login.jsx">
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom'; //chờ api báo đăng nhập thành công mới chuyển hướng
 import { loginApi } from '../services/apiService';
 import { usePacking } from '../context/PackingContext';
 import './Auth.css';
@@ -1884,7 +1765,6 @@ export default function Register() {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [agreeTerms, setAgreeTerms] = useState(false);
 
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
@@ -1894,11 +1774,6 @@ export default function Register() {
     e.preventDefault();
     setErrorMessage('');
     setSuccessMessage('');
-
-    if (!agreeTerms) {
-      setErrorMessage('Vui lòng đồng ý với Điều khoản dịch vụ!');
-      return;
-    }
 
     setLoading(true);
     try {
@@ -1952,19 +1827,6 @@ export default function Register() {
             <label htmlFor="password" className="auth-label">Mật khẩu (tối thiểu 6 ký tự)</label>
           </div>
 
-          <div className="terms-group">
-            <input
-              type="checkbox"
-              id="agreeTerms"
-              className="terms-checkbox"
-              checked={agreeTerms}
-              onChange={(e) => setAgreeTerms(e.target.checked)}
-            />
-            <label htmlFor="agreeTerms" className="terms-label">
-              Tôi đồng ý với các Điều khoản & Điều kiện dịch vụ
-            </label>
-          </div>
-
           <button type="submit" className="btn-auth-submit" disabled={loading}>
             {loading ? 'Đang đăng ký...' : 'Đăng ký'}
           </button>
@@ -1995,8 +1857,8 @@ export default function Register() {
     <title>2d-packing</title>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <div id="root"></div> 
+    <script type="module" src="/src/main.jsx"></script> <!-- Gọi hàm main.jsx dưới dạng module -->
   </body>
 </html>
 </file>
@@ -2132,6 +1994,157 @@ export default function ContainersTable() {
           <span style={{ fontStyle: 'normal' }}>Thêm</span>
         </button>
       </div>
+    </div>
+  );
+}
+</file>
+
+<file path="src/Components/History.jsx">
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { usePacking } from '../context/PackingContext';
+import { getUserHistoriesApi, deleteHistoryApi } from '../services/apiService';
+import './History.css';
+
+export default function History() {
+  const { userSession, handleLoadHistory, showToast } = usePacking();
+  const [histories, setHistories] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 20;
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!userSession?.userId) {
+      showToast('Vui lòng đăng nhập để xem lịch sử!', 'warning');
+      navigate('/login');
+      return;
+    }
+
+    getUserHistoriesApi(userSession.userId)
+      .then(setHistories)
+      .catch(() => {
+        showToast('Không thể tải danh sách lịch sử!', 'error');
+        setHistories([]);
+      })
+      .finally(() => setLoading(false));
+  }, [userSession, navigate, showToast]);
+
+  const handleRestore = (history) => {
+    handleLoadHistory(history);
+    showToast('Đã khôi phục sơ đồ cắt từ lịch sử!', 'success');
+    navigate('/');
+  };
+
+  const handleDelete = async (historyId) => {
+    try {
+      await deleteHistoryApi(historyId);
+      setHistories((prev) => prev.filter((h) => h.historyId !== historyId));
+      showToast('Đã xóa lịch sử cắt thành công!', 'success');
+    } catch (err) {
+      showToast(err.message || 'Không thể xóa lịch sử!', 'error');
+    }
+  };
+
+  if (loading) {
+    return <div className="history-loading">Đang tải lịch sử...</div>;
+  }
+
+  const totalItems = histories.length;
+  const totalPages = Math.ceil(totalItems / pageSize) || 1;
+  const startIndex = (currentPage - 1) * pageSize;
+  const currentHistories = histories.slice(startIndex, startIndex + pageSize);
+
+  return (
+    <div className="history-container">
+      <div className="history-header">
+        <h1 className="history-title">Lịch Sử Cắt Phôi</h1>
+      </div>
+
+      {histories.length === 0 ? (
+        <div className="history-empty">
+          Chưa có lịch sử cắt nào được lưu.
+        </div>
+      ) : (
+        <>
+          <div className="history-table-card">
+            <table className="history-table">
+              <thead>
+                <tr>
+                  <th className="history-col-stt">STT</th>
+                  <th>Thời gian</th>
+                  <th className="history-col-sheets">Tấm phôi</th>
+                  <th className="history-col-types">Loại chi tiết</th>
+                  <th className="history-col-placed">Số hình đã xếp</th>
+                  <th className="history-col-action"></th>
+                </tr>
+              </thead>
+              <tbody>
+                {currentHistories.map((h, index) => (
+                  <tr key={h.historyId || index} className="history-row">
+                    <td className="history-stt">{startIndex + index + 1}</td>
+                    <td>
+                      <div className="history-row-title">{h.title}</div>
+                    </td>
+                    <td className="history-row-count">{h.containers.length} tấm</td>
+                    <td className="history-row-count">{h.items.length} loại</td>
+                    <td className="history-row-placed">{h.placedBoxes.length} hình</td>
+                    <td className="history-col-center">
+                      <div className="history-action-group">
+                        <button
+                          type="button"
+                          className="btn-restore"
+                          onClick={() => handleRestore(h)}
+                        >
+                          Tải lại sơ đồ
+                        </button>
+                        <button
+                          type="button"
+                          className="btn-delete-history"
+                          onClick={() => handleDelete(h.historyId)}
+                          title="Xóa lịch sử này"
+                        >
+                          ✕
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="history-pagination">
+            <span className="history-pagination-info">
+              Hiển thị {startIndex + 1} - {Math.min(startIndex + pageSize, totalItems)} / tổng {totalItems} lịch sử
+            </span>
+
+            <div className="history-pagination-controls">
+              <button
+                type="button"
+                className="btn-page"
+                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                disabled={currentPage === 1}
+              >
+                &laquo; Trang trước
+              </button>
+
+              <span className="history-page-indicator">
+                Trang {currentPage} / {totalPages}
+              </span>
+
+              <button
+                type="button"
+                className="btn-page"
+                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                disabled={currentPage === totalPages}
+              >
+                Trang tiếp &raquo;
+              </button>
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }
@@ -2747,6 +2760,7 @@ input, select, button, textarea {
 <file path="src/Components/Navbar.jsx">
 import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+//dùng link thay cho <a> vì a ép trình duyệt tải lại toàn bộ trang web còn link chỉ đổi URL và render lại component tương ứng
 import { usePacking } from '../context/PackingContext';
 import './Navbar.css';
 
@@ -2758,10 +2772,10 @@ export default function Navbar() {
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setShowDropdown(false);
+        setShowDropdown(false);//nếu dropdownRef có giá trị và click ra ngoài dropdown thì setShowDropdown = false để ẩn dropdown
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('mousedown', handleClickOutside); //mỗi lần nhấn chuột gọi handleClickOutside
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
@@ -2770,7 +2784,7 @@ export default function Navbar() {
     setShowDropdown(false);
   };
 
-  const username = userSession?.email ? userSession.email.split('@')[0] : '';
+  const username = userSession?.email ? userSession.email.split('@')[0] : '';//cắt chuỗi email trước dấu @ để lấy username nếu userSession có giá trị và có email, nếu không thì username là chuỗi rỗng
 
   return (
     <nav className="navbar">
@@ -2876,6 +2890,7 @@ export default function OptimizationOptions() {
         <div className="options-list">
           {STRATEGIES.map((opt) => {
             const isSelected = strategy === opt.id;
+            //Tạo biến isSelected để làm nổi bật phương án được chọn
             return (
               <label key={opt.id} className={`option-item ${isSelected ? 'active' : ''}`}>
                 <input
@@ -2943,16 +2958,21 @@ export default function ItemsTable() {
     setItems([
       ...items,
       {
+        //cú pháp ... gỡ bỏ lớp bọc bên ngoài
+        //lấy toàn bộ mảng cũ và thêm 1 phần tử mới vào cuối mảng
         id: Date.now(),
         shape: DEFAULT_SHAPE,
         dimensions: { ...SHAPE_CONFIG[DEFAULT_SHAPE].defaultDimensions },
         quantity: 5
+        //tạo ra bản sao độc lập của tượng mặc định là hình chữ nhật để không trỏ trùng một đối tượng
       }
+      //không dùng push vì push sẽ thay đổi mảng cũ, React không nhận ra sự thay đổi
     ]);
   };
 
   const handleDeleteItem = (id) => {
     setItems(items.filter((item) => item.id !== id));
+    //lọc ra tất cả các phần tử có id khác với id được truyền vào, tức là xóa phần tử có id đó
   };
 
   const handleShapeChange = (id, newShape) => {
@@ -2962,28 +2982,36 @@ export default function ItemsTable() {
         item.id === id
           ? { ...item, shape: newShape, dimensions: { ...config.defaultDimensions } }
           : item
+          //nếu id trùng thì thay đổi shape và dimensions, còn không thì giữ nguyên
       )
     );
   };
 
   const handleDimensionChange = (id, key, value) => {
     if (value !== '' && !/^\d*\.?\d{0,2}$/.test(value)) return;
+    //id = id của item, key = w/h/d/a/rx/ry, value = giá trị mới
+    // d*: Phần nguyên — cho phép 0 hoặc nhiều chữ số (0–9)
+    // .?: Dấu chấm thập phân — dấu chấm \. có thể xuất hiện 0 hoặc 1 lần
+    // d{0,2}: Phần thập phân — sau dấu chấm chỉ được phép nhập từ 0 đến tối đa 2 chữ số  
 
     setItems(
       items.map((item) =>
         item.id === id
           ? { ...item, dimensions: { ...item.dimensions, [key]: value } }
           : item
+          //dùng [key] thay vì key để lấy giá trị bên trong của key, nếu dùng key thì sẽ tạo ra 1 thuộc tính mới tên là key
       )
     );
   };
 
+  //rời khỏi ô nhập liệu
   const handleDimensionBlur = (id, key, value) => {
+    //chuyển thành số thực vì thẻ input luôn trả về chuỗi
     const parsed = parseFloat(value);
     const validValue = !isNaN(parsed) && parsed > 0
       ? Math.round(parsed * 100) / 100
       : 1;
-
+    //nếu là số và lớn hơn 0 thì làm tròn đến 2 chữ số thập phân, còn không thì gán giá trị mặc định là 1
     setItems(
       items.map((item) =>
         item.id === id
@@ -2997,7 +3025,8 @@ export default function ItemsTable() {
     setItems(
       items.map((item) => {
         if (item.id !== id) return item;
-        const parsed = qty === '' ? '' : Math.max(1, Number(qty));
+        //chuyển thành số nguyên, nếu là chuỗi rỗng thì giữ nguyên, nếu là số âm thì gán giá trị là 1
+        const parsed = qty === '' ? '' : Math.max(1, Math.floor(Number(qty)));
         return { ...item, quantity: parsed };
       })
     );
@@ -3007,6 +3036,8 @@ export default function ItemsTable() {
     const config = SHAPE_CONFIG[item.shape] || SHAPE_CONFIG[DEFAULT_SHAPE];
 
     return (
+      //dùng fragment để không tạo ra thẻ div thừa, tránh ảnh hưởng đến layout
+      //render đúng ô nhập liêu cho từng hình
       <div className="flex-center">
         {config.fields.map((field) => (
           <React.Fragment key={field.key}>
@@ -3264,6 +3295,15 @@ export async function saveHistoryApi(userId, title, inputData, resultData) {
   });
   const data = await response.json();
   if (!response.ok) throw new Error(data.message || 'Lưu lịch sử thất bại!');
+  return data;
+}
+
+export async function deleteHistoryApi(historyId) {
+  const response = await fetch(`${API_BASE_URL}/History/${historyId}`, {
+    method: 'DELETE'
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.message || 'Xóa lịch sử thất bại!');
   return data;
 }
 
@@ -3559,14 +3599,14 @@ export default function PreviewPanel() {
 </file>
 
 <file path="src/App.jsx">
-import React from 'react';
-import { Routes, Route } from 'react-router-dom';
-import { PackingProvider, usePacking } from './context/PackingContext';
-import Navbar from './Components/Navbar';
-import ItemsTable from './Components/ItemsTable';
+import React from 'react'; //lấy thư viện React để sử dụng JSX và các tính năng của React
+import { Routes, Route } from 'react-router-dom'; //lấy các thành phần Routes và Route từ thư viện react-router-dom để quản lý routing trong ứng dụng React
+import { PackingProvider, usePacking } from './context/PackingContext'; //import thành phần chứa dữ liệu của toàn ứng dụng và hook usePacking từ PackingContext để quản lý trạng thái và dữ liệu của ứng dụng
+import Navbar from './Components/Navbar'; 
+import ItemsTable from './Components/ItemsTable'; 
 import ContainersTable from './Components/ContainersTable';
 import OptimizationOptions from './Components/OptimizationOptions';
-import PreviewPanel from './Components/PreviewPanel';
+import PreviewPanel from './Components/PreviewPanel'; 
 import SeoSection from './Components/SeoSection';
 import Footer from './Components/Footer';
 import Login from './Components/Login';
@@ -3598,14 +3638,14 @@ function HomePage() {
 }
 
 function AppShell() {
-  const { toast } = usePacking();
+  const { toast } = usePacking(); // Sử dụng hook usePacking để lấy thông tin toast từ PackingContext
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
       {toast && (
         <div className={`toast-notification ${toast.type}`}>
           {toast.message}
-        </div>
+        </div> // Cấu trúc điều kiện nếu A thì B để hiển thị thông báo toast nếu có
       )}
 
       <Navbar />
@@ -3617,14 +3657,14 @@ function AppShell() {
         <Route path="/register" element={<Register />} />
         <Route path="/history" element={<History />} />
         <Route path="*" element={<div className="main-container"><h1>404 - Không tìm thấy trang</h1></div>} />
-      </Routes>
-
+      </Routes> 
       <Footer />
     </div>
   );
 }
 
 export default function App() {
+  //Vì toast nằm trong PackingProvider nên phải bọc AppShell trong PackingProvider để các component con có thể truy cập vào context
   return (
     <PackingProvider>
       <AppShell />

@@ -7,7 +7,6 @@ export default function Register() {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [agreeTerms, setAgreeTerms] = useState(false);
 
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
@@ -17,11 +16,6 @@ export default function Register() {
     e.preventDefault();
     setErrorMessage('');
     setSuccessMessage('');
-
-    if (!agreeTerms) {
-      setErrorMessage('Vui lòng đồng ý với Điều khoản dịch vụ!');
-      return;
-    }
 
     setLoading(true);
     try {
@@ -73,19 +67,6 @@ export default function Register() {
               required
             />
             <label htmlFor="password" className="auth-label">Mật khẩu (tối thiểu 6 ký tự)</label>
-          </div>
-
-          <div className="terms-group">
-            <input
-              type="checkbox"
-              id="agreeTerms"
-              className="terms-checkbox"
-              checked={agreeTerms}
-              onChange={(e) => setAgreeTerms(e.target.checked)}
-            />
-            <label htmlFor="agreeTerms" className="terms-label">
-              Tôi đồng ý với các Điều khoản & Điều kiện dịch vụ
-            </label>
           </div>
 
           <button type="submit" className="btn-auth-submit" disabled={loading}>
