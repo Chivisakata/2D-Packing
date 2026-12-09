@@ -12,19 +12,31 @@ const AUTO_COLORS = [
 
 // Không gian tọa độ chuẩn của SVG để tránh giới hạn float/CTM của trình duyệt
 const SVG_RENDER_BASE = 1000;
-
+//hàm lấy kích thước 1 ô lưới dựa trên kích thước lớn nhất của tấm và số ô lưới mục tiêu (mặc định là 25).
 function getAdaptiveGridStep(maxDimension, targetCells = 25) {
   if (!maxDimension || maxDimension <= 0) return 10;
   const rawStep = maxDimension / targetCells;
+  //chia lấy bước thô
   const magnitude = Math.pow(10, Math.floor(Math.log10(rawStep) + 1e-9));
+  //tính xem 32 lớn cỡ 10 mũ mấy, lấy phần nguyên của số mũ đó
+  //lấy 10 mũ ngươc lại cho số nguyên mới có -> hàng chục của rawStep
+  //+ 1e-9 để khử sai số dấu phẩy, để math.floor không bị trừ 1 khi log10 ra đúng bậc
+  //tính xem số đầu vào đi cùng với hàng chục trăm hay nghìn
   const normalized = rawStep / magnitude;
+  //chia lấy phần nguyên của rawStep cho hàng chục, ví dụ 32 / 10 = 3.2, 320 / 100 = 3.2, 3200 / 1000 = 3.2
+
 
   let niceFactor = 10;
   if (normalized <= 1.5) niceFactor = 1;
   else if (normalized <= 3.5) niceFactor = 2;
   else if (normalized <= 7.5) niceFactor = 5;
-
+  //chọn hệ số làm tròn để có bước lưới đẹp hơn, ví dụ 1, 2, 5, 10, 20, 50, 100...
+ 
   return Math.max(1, niceFactor * magnitude);
+  //sau đó trả lại phần chục hoặc trăm hoặc nghìn tương ứng với số đầu vào ban đầu
+  //kết quả thu được là một số đẹp, ví dụ 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000...
+
+
 }
 
 export default function PreviewPanel() {
@@ -45,48 +57,73 @@ export default function PreviewPanel() {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+  //lắng nghe sự kiện click chuột ra ngoài dropdown để đóng dropdown khi click ra ngoài
 
   const hasResults = placedBoxes.length > 0 && containers.length > 0;
+  //kiểm tra xem có kết quả xếp chưa, nếu có thì mới hiển thị tấm và chi tiết
   const safeSheetIndex = selectedSheetIndex < containers.length ? selectedSheetIndex : 0;
-
+  //nếu selectedSheetIndex vượt quá số lượng tấm, thì mặc định chọn tấm đầu tiên
   const currentSheet = hasResults ? containers[safeSheetIndex] : null;
+  //lấy tấm hiện tại dựa trên selectedSheetIndex, nếu không có kết quả thì currentSheet = null
   const sheetW = currentSheet ? Number(currentSheet.width) || 800 : 800;
+  //lấy chiều rộng tấm hiện tại, nếu không có kết quả thì mặc định là 800
   const sheetH = currentSheet ? Number(currentSheet.height) || 800 : 800;
+  //lấy chiều cao tấm hiện tại, nếu không có kết quả thì mặc định là 800
   const currentSheetId = currentSheet?.id ?? safeSheetIndex + 1;
+  //lấy id của tấm hiện tại, nếu không có kết quả thì mặc định là safeSheetIndex + 1
 
   const currentSheetBoxes = useMemo(
     () => (hasResults ? placedBoxes.filter((box) => box.stockSheetId === currentSheetId) : []),
     [hasResults, placedBoxes, currentSheetId]
   );
+  //lọc riêng ra những chi tiết thuôc tấm phôi đang được chọn
 
+  //hàm lấy danh sách chi tiết trên tấm hiện tại
   const packedSummary = useMemo(() => {
     const counts = new Map();
+    //tạo dữ liệu dạng key-value để đếm số lượng chi tiết cùng loại trên tấm hiện tại
     currentSheetBoxes.forEach((box) => {
       const label = getBoxDescription(box);
       counts.set(label, (counts.get(label) || 0) + 1);
+      //đếm số lần xuất hiện của chi tiết đó
     });
     return Array.from(counts.entries());
+    // chuyển đổi Map thành mảng các cặp [label, count] để hiển thị trong dropdown
   }, [currentSheetBoxes]);
+  //use memo để tính toán danh sách chi tiết đã xếp trên tấm hiện tại, tránh tính toán lại khi không cần thiết
 
+
+  //hàm cấp màu cho kích thước khác nhau 
   const sizeColorMap = useMemo(() => {
     const map = new Map();
     placedBoxes.forEach(({ width: w, height: h }) => {
       if (!w || !h) return;
       const key = `${Math.min(w, h)}x${Math.max(w, h)}`;
+      //cạnh nhỏ luôn đứng trước
       if (!map.has(key)) {
         map.set(key, AUTO_COLORS[map.size % AUTO_COLORS.length]);
+        //nếu vượt 12 loại màu thì tự động chia phần dư để đổi sang màu khác
       }
     });
     return map;
   }, [placedBoxes]);
 
-  const usedArea = currentSheetBoxes.reduce((sum, box) => sum + box.width * box.height, 0);
+  //tính tổng diện tích sử dụng
+  let usedArea = 0;
+  for (const box of currentSheetBoxes) {
+  const boxArea = box.width * box.height;
+  usedArea += boxArea;
+  }
+  //làm tròn diện tích sử dụng
   const roundedUsedArea = Math.round(usedArea * 100) / 100;
+  //diện tích tấm phôi
   const totalSheetArea = sheetW * sheetH;
+  //hiệu xuất bằng diện tích sử dụng chia diện tích phôi
   const efficiency = hasResults && totalSheetArea > 0
     ? ((usedArea / totalSheetArea) * 100).toFixed(2)
     : '0.00';
 
+    //hàm xuất pdf
  const handleExportPDF = async () => {
     if (!userSession) {
       showToast('Bạn cần phải đăng nhập để xuất file PDF!', 'warning');
@@ -108,13 +145,20 @@ export default function PreviewPanel() {
 
   // Quy đổi toàn bộ kích thước thực (cm) sang không gian vẽ chuẩn 0..1000
   const maxDim = Math.max(sheetW, sheetH);
+  //lấy chiều dài lớn nhất
   const renderScale = SVG_RENDER_BASE / maxDim;
+  //tính hệ số thu phóng bằng 1000/ maxdim, 
   const renderW = sheetW * renderScale;
+  //nhân với tỉ lệ
   const renderH = sheetH * renderScale;
+  //nhân với tỉ lệ
   const pad = SVG_RENDER_BASE * 0.01;
+  //khoảng trống lề bao quanh phôi
 
   const gridStepCm = getAdaptiveGridStep(maxDim);
+  //gọi hàm getAdaptiveGridStep để tính kích thước 1 ô
   const renderGridStep = gridStepCm * renderScale;
+  //nhân với tỉ lệ để hiển thị đồng bộ
 
 
   return (

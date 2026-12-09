@@ -1,6 +1,8 @@
 /* ==========================================
    BÀI VIẾT 
    ========================================== */
+
+/* Khung thẻ trắng chứa nội dung bài viết/SEO: bo góc, viền mờ, đổ bóng nhẹ và cách đều trên dưới */
 .seo-section {
   width: 100%;
   background-color: #ffffff;
@@ -12,6 +14,7 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
+/* Tiêu đề chính của bài viết in đậm, có đường kẻ ngang mờ ngăn cách với phần nội dung bên dưới */
 .seo-title {
   font-size: 1.5rem;
   font-weight: 800;
@@ -22,6 +25,7 @@
   margin-bottom: 1.25rem;
 }
 
+/* Khu vực nội dung văn bản: giãn dòng thoáng dễ đọc và xếp các đoạn văn cách đều nhau */
 .seo-content {
   font-size: 0.975rem;
   line-height: 1.7;
@@ -31,6 +35,7 @@
   gap: 0.875rem;
 }
 
+/* Xóa khoảng cách lề mặc định của các thẻ đoạn văn để khoảng cách được kiểm soát đồng đều bởi gap ở trên */
 .seo-content p {
   margin: 0;
 }

@@ -867,6 +867,7 @@ export default function Contact() {
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 
+//Khử dấu tiếng Việt
 const removeAccents = (str = '') =>
   String(str)
     .normalize('NFD')
@@ -881,32 +882,11 @@ export async function exportLayoutToPdf({ element, sheetW, sheetH, sheetName, gr
     scale: 1.5,
     useCORS: true,
     backgroundColor: '#ffffff',
-    logging: false,
-    onclone: (clonedDoc) => {
-      const svg = clonedDoc.querySelector('#canvasSheet');
-      if (!svg) return;
-
-      svg.style.backgroundColor = '#ffffff';
-
-      const gridPath = svg.querySelector('pattern#grid path');
-      if (gridPath) gridPath.setAttribute('stroke', '#cbd5e1');
-
-      svg.querySelectorAll('polygon, ellipse, circle, rect').forEach((shape) => {
-        const currentFill = shape.getAttribute('fill');
-        if (currentFill === 'url(#grid)') return;
-
-        if (currentFill !== 'none') {
-          shape.setAttribute('fill', '#ffffff');
-          shape.setAttribute('fill-opacity', '1');
-        }
-        shape.setAttribute('stroke', '#000000');
-        shape.setAttribute('stroke-width', '1.5');
-        shape.setAttribute('vector-effect', 'non-scaling-stroke');
-      });
-    }
+    logging: false
   });
 
   const imgData = canvas.toDataURL('image/jpeg', 0.7);
+  //xuất ảnh vừa chụp thành JPEG
   const pdf = new jsPDF({
     orientation: sheetW >= sheetH ? 'landscape' : 'portrait',
     unit: 'mm',
@@ -915,8 +895,11 @@ export async function exportLayoutToPdf({ element, sheetW, sheetH, sheetName, gr
   });
 
   const pdfWidth = pdf.internal.pageSize.getWidth();
+  //lấy chiều rộng thực của tờ a4
   const pdfHeight = pdf.internal.pageSize.getHeight();
+  //lấy chiều cao thực của tờ a4
   const ratio = Math.min((pdfWidth - 30) / canvas.width, (pdfHeight - 44) / canvas.height);
+  //-30 lề ngang và 44 lề dọc 
 
   const finalWidth = canvas.width * ratio;
   const finalHeight = canvas.height * ratio;
@@ -946,6 +929,7 @@ export async function exportLayoutToPdf({ element, sheetW, sheetH, sheetName, gr
   }
 
   pdf.addImage(imgData, 'JPEG', xOffset, 28, finalWidth, finalHeight);
+  //dán ảnh vừa chụp vào pdf
   pdf.save(`So_Do_Cat_${safeSheetName.replace(/\s+/g, '_')}.pdf`);
 }
 </file>
@@ -1221,6 +1205,14 @@ export default function SeoSection() {
 import React from 'react';
 
 export const DEFAULT_SHAPE = 'RECTANGLE';
+export const MAX_DIMENSION = 1000000;
+
+const clampDimension = (val, fallback = 100) => {
+  const num = Number(val);
+  if (!Number.isFinite(num) || num <= 0) return fallback;
+  return Math.min(MAX_DIMENSION, num);
+};
+//clamdim cho từng item trong shape config
 
 export const SHAPE_CONFIG = {
   RECTANGLE: {
@@ -1228,13 +1220,13 @@ export const SHAPE_CONFIG = {
     name: 'Hình chữ nhật',
     defaultDimensions: { w: 100, h: 100 },
     fields: [
-      { key: 'w', width: 48 },
-      { key: 'h', width: 48, separator: 'x' }
+      { key: 'w', width: 68 },
+      { key: 'h', width: 68, separator: 'x' }
     ],
     toApiPayload: (dims) => ({
       ShapeName: 'Rectangle',
-      Width: Number(dims?.w || 100),
-      Height: Number(dims?.h || 100)
+      Width: clampDimension(dims?.w, 100),
+      Height: clampDimension(dims?.h, 100)
     })
   },
   CIRCLE: {
@@ -1242,11 +1234,11 @@ export const SHAPE_CONFIG = {
     name: 'Hình tròn',
     defaultDimensions: { d: 100 },
     fields: [
-      { key: 'd', prefix: 'Ø:', width: 64 }
+      { key: 'd', prefix: 'Ø:', width: 76 }
     ],
     toApiPayload: (dims) => ({
       ShapeName: 'Circle',
-      Radius: Number(dims?.d || 100) / 2
+      Radius: clampDimension(dims?.d, 100) / 2
     })
   },
   HEXAGON: {
@@ -1254,11 +1246,11 @@ export const SHAPE_CONFIG = {
     name: 'Lục giác đều',
     defaultDimensions: { a: 100 },
     fields: [
-      { key: 'a', prefix: 'Cạnh:', width: 64 }
+      { key: 'a', prefix: 'Cạnh:', width: 76 }
     ],
     toApiPayload: (dims) => ({
       ShapeName: 'RegularHexagon',
-      SideLength: Number(dims?.a || 100)
+      SideLength: clampDimension(dims?.a, 100)
     })
   },
   ELLIPSE: {
@@ -1266,18 +1258,19 @@ export const SHAPE_CONFIG = {
     name: 'Ellipse',
     defaultDimensions: { rx: 100, ry: 150 },
     fields: [
-      { key: 'rx', width: 48 },
-      { key: 'ry', width: 48, separator: 'x' }
+      { key: 'rx', width: 68 },
+      { key: 'ry', width: 68, separator: 'x' }
     ],
     toApiPayload: (dims) => ({
       ShapeName: 'Ellipse',
-      MajorAxis: Number(dims?.rx || 100),
-      MinorAxis: Number(dims?.ry || 100)
+      MajorAxis: clampDimension(dims?.rx, 100),
+      MinorAxis: clampDimension(dims?.ry, 100)
     })
   }
 };
 
 export const SHAPE_LIST = Object.values(SHAPE_CONFIG);
+//chuyển đổi shape config thành mảng
 
 // Nhận diện loại hình chuẩn từ dữ liệu đã chuẩn hóa của apiService
 export function detectShapeId(cuttingPart = {}) {
@@ -1311,7 +1304,9 @@ const fmt = (n) => Number((Number(n) || 0).toFixed(2));
 
 export function getBoxDescription(box) {
   const { width: w, height: h, cuttingPart = {} } = box;
+  //sao chép dữ liệu từ box để lấy width, height và cuttingPart
   const shapeId = detectShapeId(cuttingPart);
+  //goi hàm detectShapeId để xác định loại hình dạng dựa trên cuttingPart
 
   switch (shapeId) {
     case 'HEXAGON': {
@@ -1326,33 +1321,45 @@ export function getBoxDescription(box) {
       return `Hình chữ nhật (${fmt(Math.min(w, h))}×${fmt(Math.max(w, h))} cm)`;
   }
 }
+
 // Vẽ SVG tương ứng cho từng hình
 export function renderShapeSvg(box, index, color) {
   const { x, y, width: w, height: h, isRotated, cuttingPart = {} } = box;
   const shapeId = detectShapeId(cuttingPart);
 
-const commonProps = {
+  const commonProps = {
     fill: color,
     fillOpacity: '0.92',
     stroke: '#0f172a',
     strokeOpacity: '0.8',
     strokeWidth: '0.5',
     vectorEffect: 'non-scaling-stroke'
+    //không scale stroke khi zoom
   };
-  
+
   if (shapeId === 'HEXAGON') {
     const cx = x + w / 2;
     const cy = y + h / 2;
+    //lấy tâm lục giác dựa trên tọa độ x, y và kích thước w, h
     const rx = isRotated ? w / Math.sqrt(3) : w / 2;
     const ry = isRotated ? h / 2 : h / Math.sqrt(3);
     const angleOffset = isRotated ? Math.PI / 2 : 0;
+    //nếu không xoay, chiều rộng khung bao bằng khoảng cách 2 đỉnh trái phải, chiều cao bằng 2 cạnh song song, đỉnh đầu tiên nằm bên phải
+    //nếu xoay 90 độ, chiều rộng khung bao bằng khoảng cách 2 cạnh song song, chiều cao bằng khoảng cách 2 đỉnh trên dưới, đỉnh đầu tiên nằm trên cùng
 
     const points = Array.from({ length: 6 }, (_, i) => {
       const angle = (Math.PI / 3) * i + angleOffset;
       return `${(cx + rx * Math.cos(angle)).toFixed(2)},${(cy + ry * Math.sin(angle)).toFixed(2)}`;
+      //Công thức lượng giác cơ bản chuyển từ tọa độ cực (bán kính, góc) sang tọa độ Đề-các (X, Y) trên mặt phẳng. Hàm .toFixed(2) làm tròn 2 chữ số thập phân
     }).join(' ');
+    // tính tọa độ 6 đỉnh 
+    //mỗi đỉnh cách nhau 60 độ 
+    //nối tất cả các đỉnh bằng dấu cách để tạo thành chuỗi điểm cho polygon
 
     return <polygon key={index} points={points} {...commonProps} />;
+    // trả về thẻ polygon, nối các đỉnh bằng thuộc tính points, áp dụng các thuộc tính chung
+    //key là thuộc tính quan trọng trong React để xác định duy nhất mỗi phần tử trong danh sách
+    
   }
 
   if (shapeId === 'ELLIPSE') {
@@ -1381,199 +1388,6 @@ const commonProps = {
   }
 
   return <rect key={index} x={x} y={y} width={w} height={h} {...commonProps} />;
-}
-</file>
-
-<file path="src/context/PackingContext.jsx">
-import React, { createContext, useContext, useState, useCallback } from 'react';
-import { DEFAULT_SHAPE, SHAPE_CONFIG } from '../constants/shapes';
-import { calculateLayoutApi, saveHistoryApi } from '../services/apiService';
-
-const PackingContext = createContext(null);
-// Tạo một context để chia sẻ trạng thái và hàm xử lý giữa các component trong ứng dụng đóng gói 2D.
-
-const createDefaultItems = () => [
-  {
-    id: Date.now() + 1,
-    shape: DEFAULT_SHAPE,
-    dimensions: { ...SHAPE_CONFIG[DEFAULT_SHAPE].defaultDimensions },
-    quantity: 5
-  }
-];
-
-const createDefaultContainers = () => [
-  { id: Date.now(), name: 'Tấm A', width: 800, height: 800, quantity: 1 }
-];
-
-const expandContainers = (list = []) => {
-  const expanded = [];
-  let sheetIdCounter = 1;
-  //Tạo mảng để chứa từng tấm phôi riêng lẻ
-
-  list.forEach((c) => {
-    const qty = Number(c.quantity) || 1;
-    const width = Number(c.width) || 800;
-    const height = Number(c.height) || 800;
-    const name = c.name || 'Tấm phôi';
-
-    for (let i = 0; i < qty; i++) {
-      expanded.push({
-        id: sheetIdCounter++,
-        name: qty > 1 ? `${name} (#${i + 1})` : name,
-        width,
-        height,
-        quantity: 1
-      });
-    }
-  });
-  //duyệt qua từng tấm phôi và nhân số lượng tấm riêng lẻ dựa trên số lượng
-
-  return expanded;
-};
-
-export function PackingProvider({ children }) {
-  const [userSession, setUserSession] = useState(() => {
-    const saved = localStorage.getItem('userSession');
-    if (!saved) return null;
-    try {
-      return JSON.parse(saved);
-    } catch {
-      localStorage.removeItem('userSession');
-      return null;
-    }
-  });
-  //cho đoạn khởi tạo session từ localStorage để giữ trạng thái đăng nhập của người dùng khi tải lại trang
-  //đặt chúng vào useState để React quản lý trạng thái của chúng và không bị gọi lại khi component re-render
-
-  const [toast, setToast] = useState(null);
-  const [items, setItems] = useState(createDefaultItems);
-  const [containers, setContainers] = useState(createDefaultContainers);
-  const [activeContainers, setActiveContainers] = useState([]);
-  const [strategy, setStrategy] = useState('REMAINDER_OPTIMAL');
-  const [sawKerf, setSawKerf] = useState(0);
-  const [placedBoxes, setPlacedBoxes] = useState([]);
-  const [loading, setLoading] = useState(false);
-
-  const showToast = useCallback((message, type = 'success') => {
-    setToast({ message, type });
-    setTimeout(() => setToast(null), 3000);
-  }, []);
-
-const login = useCallback((user) => {
-    localStorage.setItem('userSession', JSON.stringify(user));
-    setUserSession(user);
-    showToast('Đăng nhập thành công!', 'success');
-  }, [showToast]);
-  const logout = useCallback(() => {
-    localStorage.removeItem('userSession');
-    setUserSession(null);
-    showToast('Đăng xuất thành công!', 'success');
-  }, [showToast]);
-
-  const handleReset = useCallback(() => {
-    setItems(createDefaultItems());
-    setContainers(createDefaultContainers());
-    setActiveContainers([]);
-    setStrategy('REMAINDER_OPTIMAL');
-    setSawKerf(0);
-    setPlacedBoxes([]);
-  }, []);
-
-  const handleOptimize = useCallback(async () => {
-    setLoading(true);
-    try {
-      const { boxes, sheets } = await calculateLayoutApi(
-        items,
-        containers,
-        strategy,
-        Number(sawKerf) || 0
-      );
-      setActiveContainers(sheets);
-      setPlacedBoxes(boxes);
-    } catch (err) {
-      showToast(`Không thể tính toán tối ưu: ${err.message}`, 'error');
-    } finally {
-      setLoading(false);
-    }
-  }, [items, containers, strategy, sawKerf, showToast]);
-
-  const handleSaveHistory = useCallback(async () => {
-  if (!userSession?.userId) {
-    showToast('Bạn cần đăng nhập để lưu kết quả!', 'warning');
-    return;
-  }
-
-  try {
-    const now = new Date();
-    const title = `Sơ đồ cắt phôi ngày ${now.toLocaleDateString('vi-VN')} ${now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`;
-
-    // Tráo ngược lại kích thước gốc cho các chi tiết đã xoay để khớp với format gốc từ API
-    const rawPlacedBoxes = placedBoxes.map((box) =>
-      box.isRotated
-        ? { ...box, width: box.height, height: box.width }
-        : box
-    );
-
-    await saveHistoryApi(
-      userSession.userId,
-      title,
-      { items, containers, strategy, sawKerf: Number(sawKerf) || 0 },
-      { placedBoxes: rawPlacedBoxes, containers: activeContainers }
-    );
-    showToast('Đã lưu lịch sử cắt thành công!', 'success');
-  } catch (err) {
-    showToast(`Không thể lưu kết quả: ${err.message}`, 'error');
-  }
-}, [userSession, items, containers, strategy, sawKerf, placedBoxes, activeContainers, showToast]);
-
-  const handleLoadHistory = useCallback((history) => {
-    setItems(history.items);
-    setContainers(history.containers);
-    setStrategy(history.strategy);
-    setSawKerf(history.sawKerf ?? 0);
-    setPlacedBoxes(history.placedBoxes);
-
-    const activeConts = history.activeContainers.some((c) => Number(c.quantity) > 1)
-      ? expandContainers(history.activeContainers)
-      : history.activeContainers;
-    setActiveContainers(activeConts);
-  }, []);
-
-  return (
-    <PackingContext.Provider
-      value={{
-        userSession,
-        login,
-        logout,
-        toast,
-        showToast,
-        items,
-        setItems,
-        containers,
-        setContainers,
-        activeContainers,
-        strategy,
-        setStrategy,
-        sawKerf,
-        setSawKerf,
-        placedBoxes,
-        loading,
-        hasResults: placedBoxes.length > 0,
-        handleReset,
-        handleOptimize,
-        handleSaveHistory,
-        handleLoadHistory
-      }}
-    >
-      {children}
-    </PackingContext.Provider>
-  );
-}
-
-export function usePacking() {
-  const ctx = useContext(PackingContext);
-  if (!ctx) throw new Error('usePacking phải được dùng bên trong PackingProvider');
-  return ctx;
 }
 </file>
 
@@ -1680,8 +1494,205 @@ export default function Footer() {
 }
 </file>
 
+<file path="src/context/PackingContext.jsx">
+import React, { createContext, useContext, useState, useCallback } from 'react';
+import { DEFAULT_SHAPE, SHAPE_CONFIG, MAX_DIMENSION } from '../constants/shapes';
+import { calculateLayoutApi, saveHistoryApi } from '../services/apiService';
+
+const PackingContext = createContext(null);
+// Tạo một context để chia sẻ trạng thái và hàm xử lý giữa các component trong ứng dụng đóng gói 2D.
+
+const createDefaultItems = () => [
+  {
+    id: Date.now() + 1,
+    shape: DEFAULT_SHAPE,
+    dimensions: { ...SHAPE_CONFIG[DEFAULT_SHAPE].defaultDimensions },
+    quantity: 5
+  }
+];
+
+const createDefaultContainers = () => [
+  { id: Date.now(), name: 'Tấm A', width: 800, height: 800, quantity: 1 }
+];
+
+const expandContainers = (list = []) => {
+  const expanded = [];
+  let sheetIdCounter = 1;
+  //tạo mảng cho từng tấm phôi riêng lẻ
+
+  list.forEach((c) => {
+    const qty = Number(c.quantity) || 1;
+    const width = Math.min(MAX_DIMENSION, Number(c.width) || 800);
+    const height = Math.min(MAX_DIMENSION, Number(c.height) || 800);
+    const name = c.name || 'Tấm phôi';
+
+    for (let i = 0; i < qty; i++) {
+      expanded.push({
+        id: sheetIdCounter++,
+        name: qty > 1 ? `${name} (#${i + 1})` : name,
+        width,
+        height,
+        quantity: 1
+      });
+    }
+  });
+  //tạo ra từng tấm phôi riêng lẻ dựa trên số lượng của từng tấm trong danh sách ban đầu, mỗi tấm được gán một id duy nhất và tên hiển thị.
+
+  return expanded;
+};
+
+export function PackingProvider({ children }) {
+  const [userSession, setUserSession] = useState(() => {
+    const saved = localStorage.getItem('userSession');
+    if (!saved) return null;
+    try {
+      return JSON.parse(saved);
+    } catch {
+      localStorage.removeItem('userSession');
+      return null;
+    }
+  });
+  //cho đoạn khởi tạo session từ localStorage để giữ trạng thái đăng nhập của người dùng khi tải lại trang
+  //đặt chúng vào useState để React quản lý trạng thái của chúng và không bị gọi lại khi component re-render
+  //children là các component con được bọc bởi PackingProvider, cho phép chúng truy cập vào context và sử dụng các giá trị và hàm xử lý được cung cấp.
+
+  const [toast, setToast] = useState(null);
+  const [items, setItems] = useState(createDefaultItems);
+  const [containers, setContainers] = useState(createDefaultContainers);
+  const [activeContainers, setActiveContainers] = useState([]);
+  const [strategy, setStrategy] = useState('REMAINDER_OPTIMAL');
+  const [sawKerf, setSawKerf] = useState(0);
+  const [placedBoxes, setPlacedBoxes] = useState([]);
+  const [loading, setLoading] = useState(false);
+  //set loading để vô hiệu hóa nút tối ưu hóa trong khi đang tính toán, tránh việc người dùng nhấn nhiều lần gây ra lỗi hoặc kết quả không chính xác.
+
+  const showToast = useCallback((message, type = 'success') => {
+    setToast({ message, type });
+    setTimeout(() => setToast(null), 3000);
+  }, []);
+
+const login = useCallback((user) => {
+    localStorage.setItem('userSession', JSON.stringify(user));
+    setUserSession(user);
+    showToast('Đăng nhập thành công!', 'success');
+  }, [showToast]);
+  const logout = useCallback(() => {
+    localStorage.removeItem('userSession');
+    setUserSession(null);
+    showToast('Đăng xuất thành công!', 'success');
+  }, [showToast]);
+
+  const handleReset = useCallback(() => {
+    setItems(createDefaultItems());
+    setContainers(createDefaultContainers());
+    setActiveContainers([]);
+    setStrategy('REMAINDER_OPTIMAL');
+    setSawKerf(0);
+    setPlacedBoxes([]);
+  }, []);
+
+  const handleOptimize = useCallback(async () => {
+    setLoading(true);
+    try {
+      const { boxes, sheets } = await calculateLayoutApi(
+        items,
+        containers,
+        strategy,
+        Number(sawKerf) || 0
+      );
+      setActiveContainers(sheets);
+      setPlacedBoxes(boxes);
+    } catch (err) {
+      showToast(`Không thể tính toán tối ưu: ${err.message}`, 'error');
+    } finally {
+      setLoading(false);
+    }
+  }, [items, containers, strategy, sawKerf, showToast]);
+
+  const handleSaveHistory = useCallback(async () => {
+  if (!userSession?.userId) {
+    showToast('Bạn cần đăng nhập để lưu kết quả!', 'warning');
+    return;
+  }
+  //dùng ? để kiểm tra userSession có tồn tại và có userId hay không, nếu không thì hiển thị thông báo yêu cầu đăng nhập.
+
+  try {
+    const now = new Date();
+    const title = `Sơ đồ cắt phôi ngày ${now.toLocaleDateString('vi-VN')} ${now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`;
+
+    // Tráo ngược lại kích thước gốc cho các chi tiết đã xoay để khớp với format gốc từ API
+    const rawPlacedBoxes = placedBoxes.map((box) =>
+      box.isRotated
+        ? { ...box, width: box.height, height: box.width }
+        : box
+    );
+
+    await saveHistoryApi(
+      userSession.userId,
+      title,
+      { items, containers, strategy, sawKerf: Number(sawKerf) || 0 },
+      { placedBoxes: rawPlacedBoxes, containers: activeContainers }
+    );
+    showToast('Đã lưu lịch sử cắt thành công!', 'success');
+  } catch (err) {
+    showToast(`Không thể lưu kết quả: ${err.message}`, 'error');
+  }
+}, [userSession, items, containers, strategy, sawKerf, placedBoxes, activeContainers, showToast]);
+
+  const handleLoadHistory = useCallback((history) => {
+    setItems(history.items);
+    setContainers(history.containers);
+    setStrategy(history.strategy);
+    setSawKerf(history.sawKerf ?? 0);
+    setPlacedBoxes(history.placedBoxes);
+
+    const activeConts = history.activeContainers.some((c) => Number(c.quantity) > 1)
+      ? expandContainers(history.activeContainers)
+      : history.activeContainers;
+    setActiveContainers(activeConts);
+  }, []);
+
+  return (
+    <PackingContext.Provider
+      value={{
+        userSession,
+        login,
+        logout,
+        toast,
+        showToast,
+        items,
+        setItems,
+        containers,
+        setContainers,
+        activeContainers,
+        strategy,
+        setStrategy,
+        sawKerf,
+        setSawKerf,
+        placedBoxes,
+        loading,
+        hasResults: placedBoxes.length > 0,
+        handleReset,
+        handleOptimize,
+        handleSaveHistory,
+        handleLoadHistory
+      }}
+    >
+      {children}
+    </PackingContext.Provider>
+  );
+}
+
+export function usePacking() {
+  const ctx = useContext(PackingContext);
+  if (!ctx) throw new Error('usePacking phải được dùng bên trong PackingProvider');
+  return ctx;
+}
+</file>
+
 <file path="src/Components/ContainersTable.jsx">
 import React from 'react';
+import { MAX_DIMENSION } from '../constants/shapes';
 import { usePacking } from '../context/PackingContext';
 import './PackingTables.css';
 
@@ -1714,6 +1725,7 @@ export default function ContainersTable() {
           return { ...c, quantity: value === '' ? '' : Math.max(1, Math.floor(Number(value))) };
         }
         if (value !== '' && !/^\d*\.?\d{0,2}$/.test(value)) return c;
+        if (value !== '' && Number(value) > MAX_DIMENSION) return c;
         return { ...c, [field]: value };
       })
     );
@@ -1722,7 +1734,7 @@ export default function ContainersTable() {
   const handleContainerBlur = (id, field, value) => {
     const parsed = parseFloat(value);
     const validValue = !isNaN(parsed) && parsed > 0
-      ? Math.round(parsed * 100) / 100
+      ? Math.min(MAX_DIMENSION, Math.round(parsed * 100) / 100)
       : 1;
 
     setContainers(
@@ -1759,30 +1771,30 @@ export default function ContainersTable() {
                       className="input-name"
                     />
                   </td>
-                 <td>
-                  <input
-                    type="text"
-                    inputMode="decimal"
-                    value={container.width ?? ''}
-                    onChange={(e) => handleUpdateContainer(container.id, 'width', e.target.value)}
-                    onBlur={(e) => handleContainerBlur(container.id, 'width', e.target.value)}
-                    onFocus={(e) => e.target.select()}
-                    className="input-style"
-                    style={{ width: '64px' }}
-                  />
-                </td>
-                <td>
-                  <input
-                    type="text"
-                    inputMode="decimal"
-                    value={container.height ?? ''}
-                    onChange={(e) => handleUpdateContainer(container.id, 'height', e.target.value)}
-                    onBlur={(e) => handleContainerBlur(container.id, 'height', e.target.value)}
-                    onFocus={(e) => e.target.select()}
-                    className="input-style"
-                    style={{ width: '64px' }}
-                  />
-                </td>
+                  <td>
+                    <input
+                      type="text"
+                      inputMode="decimal"
+                      value={container.width ?? ''}
+                      onChange={(e) => handleUpdateContainer(container.id, 'width', e.target.value)}
+                      onBlur={(e) => handleContainerBlur(container.id, 'width', e.target.value)}
+                      onFocus={(e) => e.target.select()}
+                      className="input-style"
+                      style={{ width: '76px' }}
+                    />
+                  </td>
+                  <td>
+                    <input
+                      type="text"
+                      inputMode="decimal"
+                      value={container.height ?? ''}
+                      onChange={(e) => handleUpdateContainer(container.id, 'height', e.target.value)}
+                      onBlur={(e) => handleContainerBlur(container.id, 'height', e.target.value)}
+                      onFocus={(e) => e.target.select()}
+                      className="input-style"
+                      style={{ width: '76px' }}
+                    />
+                  </td>
                   <td>
                     <input
                       type="number"
@@ -2955,7 +2967,7 @@ export default function OptimizationOptions() {
 
 <file path="src/Components/ItemsTable.jsx">
 import React from 'react';
-import { SHAPE_CONFIG, SHAPE_LIST, DEFAULT_SHAPE } from '../constants/shapes';
+import { SHAPE_CONFIG, SHAPE_LIST, DEFAULT_SHAPE, MAX_DIMENSION } from '../constants/shapes';
 import { usePacking } from '../context/PackingContext';
 import './PackingTables.css';
 
@@ -2997,6 +3009,7 @@ export default function ItemsTable() {
 
   const handleDimensionChange = (id, key, value) => {
     if (value !== '' && !/^\d*\.?\d{0,2}$/.test(value)) return;
+    if (value !== '' && Number(value) > MAX_DIMENSION) return;
     //id = id của item, key = w/h/d/a/rx/ry, value = giá trị mới
     // d*: Phần nguyên — cho phép 0 hoặc nhiều chữ số (0–9)
     // .?: Dấu chấm thập phân — dấu chấm \. có thể xuất hiện 0 hoặc 1 lần
@@ -3017,7 +3030,7 @@ export default function ItemsTable() {
     //chuyển thành số thực vì thẻ input luôn trả về chuỗi
     const parsed = parseFloat(value);
     const validValue = !isNaN(parsed) && parsed > 0
-      ? Math.round(parsed * 100) / 100
+      ? Math.min(MAX_DIMENSION, Math.round(parsed * 100) / 100)
       : 1;
     //nếu là số và lớn hơn 0 thì làm tròn đến 2 chữ số thập phân, còn không thì gán giá trị mặc định là 1
     setItems(
@@ -3055,7 +3068,7 @@ export default function ItemsTable() {
             {field.separator && (
               <span style={{ color: '#94a3b8' }}>{field.separator}</span>
             )}
-           <input
+            <input
               type="text"
               inputMode="decimal"
               value={item.dimensions[field.key] ?? ''}
@@ -3138,7 +3151,7 @@ export default function ItemsTable() {
 </file>
 
 <file path="src/services/apiService.js">
-import { SHAPE_CONFIG, DEFAULT_SHAPE } from '../constants/shapes';
+import { SHAPE_CONFIG, DEFAULT_SHAPE, MAX_DIMENSION } from '../constants/shapes';
 
 const API_BASE_URL = 'https://localhost:7187/api';
 
@@ -3148,49 +3161,98 @@ const STRATEGY_TO_TYPE = {
 };
 
 // Chuẩn hóa 1 box từ BE (PascalCase hoặc camelCase) về 1 chuẩn camelCase duy nhất
-const round2 = (num) => Math.round((Number(num) || 0) * 100) / 100;
-const round4 = (num) => Math.round((Number(num) || 0) * 10000) / 10000;
+const round2 = (num) => Math.round((Number(num) || 0) * 100) / 100; 
+//Khử sai số dấu phẩy dùng cho kích thước
+const round4 = (num) => Math.round((Number(num) || 0) * 10000) / 10000; 
+//khử sai số dấu phẩy dùng cho tọa độ, tránh lỗi hiển thị khi zoom
+const clampDim = (num, fallback = 1) => {
+  const parsed = Number(num);
+  //chuyển đổi về chuẩn số
+  if (!Number.isFinite(parsed) || parsed <= 0) return fallback;
+  return Math.min(MAX_DIMENSION, round2(parsed));
+  //Number.isFinite(parsed) kiểm tra số có hữu hạn không
+  //nếu không phải số hữu hạn hoặc nhỏ hơn hoặc bằng 0 thì trả về fallback, nếu hợp lệ thì trả về giá trị đã được làm tròn và giới hạn bởi MAX_DIMENSION
+
+};
 
 function normalizeBox(box = {}) {
+  //nhận vào đối tượng JSON trả về từ BE chứa các boundbox
   const isRotated = Boolean(box.IsRotated ?? box.isRotated ?? false);
   const rawW = round2(box.Width ?? box.width ?? 0);
   const rawH = round2(box.Height ?? box.height ?? 0);
   const part = box.CuttingPart ?? box.cuttingPart ?? {};
+  //Lưu để gọi lại các lần bên dưới 
 
   return {
     x: round4(box.X ?? box.x ?? 0),
     y: round4(box.Y ?? box.y ?? 0),
     width: isRotated ? rawH : rawW,
     height: isRotated ? rawW : rawH,
+    //đảo chiều nếu có cờ isRotated
     stockSheetId: Number(box.sTockSheetID ?? box.STockSheetID ?? box.stockSheetId ?? 1),
     isRotated,
     cuttingPart: {
       id: part.ID ?? part.id,
+      //lấy id
       shape: part.Shape ?? part.shape ?? part.$type,
+      //lấy tên loại hình
       sideLength: part.SideLength !== undefined ? round2(part.SideLength) : part.sideLength !== undefined ? round2(part.sideLength) : undefined,
+      //lục giác đều có cạnh, nếu không có thì undefined
       radius: part.Radius !== undefined ? round2(part.Radius) : part.radius !== undefined ? round2(part.radius) : undefined,
+      //hình tròn có bán kính, nếu không có thì undefined
       radiusX: part.RadiusX !== undefined ? round2(part.RadiusX) : part.radiusX !== undefined ? round2(part.radiusX) : undefined,
+      //ellipse trục X, nếu không có thì undefined
       radiusY: part.RadiusY !== undefined ? round2(part.RadiusY) : part.radiusY !== undefined ? round2(part.radiusY) : undefined,
+      //ellipse trục Y, nếu không có thì undefined
       majorAxis: part.MajorAxis !== undefined ? round2(part.MajorAxis) : part.majorAxis !== undefined ? round2(part.majorAxis) : undefined,
+      //ellipse trục lớn, nếu không có thì undefined
       minorAxis: part.MinorAxis !== undefined ? round2(part.MinorAxis) : part.minorAxis !== undefined ? round2(part.minorAxis) : undefined,
+      //ellipse trục nhỏ, nếu không có thì undefined
       width: part.Width !== undefined ? round2(part.Width) : part.width !== undefined ? round2(part.width) : undefined,
+      //hình chữ nhật có chiều rộng, nếu không có thì undefined
       height: part.Height !== undefined ? round2(part.Height) : part.height !== undefined ? round2(part.height) : undefined
+      //hình chữ nhật có chiều cao, nếu không có thì undefined
     }
   };
 }
+// Chuẩn hóa bản ghi lịch sử từ BE về camelCase và kẹp kích thước không vượt MAX_DIMENSION
 
-// Chuẩn hóa bản ghi lịch sử từ BE về camelCase
 function normalizeHistory(h = {}) {
   const inputData = h.inputData ?? h.InputData ?? {};
   const resultData = h.resultData ?? h.ResultData ?? {};
+  //lấy dữ liệu đầu vào và kết quả từ BE, nếu không có thì mặc định là object rỗng
 
-  const items = inputData.items ?? inputData.Items ?? [];
-  const containers = inputData.containers ?? inputData.Containers ?? [];
+  const rawItems = inputData.items ?? inputData.Items ?? [];
+  const rawContainers = inputData.containers ?? inputData.Containers ?? [];
+  //lấy mảng items và containers từ dữ liệu đầu vào, nếu không có thì mặc định là mảng rỗng
+
+  const items = rawItems.map((item) => {
+    const clampedDims = Object.fromEntries(
+      Object.entries(item.dimensions || {}).map(([k, v]) => [k, clampDim(v, 1)])
+      //Chuyển một Object thành một Mảng 2 chiều chứa các cặp [key, value] và duyệt từng cặp để áp dụng hàm clampDim cho các giá trị, sau đó chuyển lại thành Object
+    );
+    return { ...item, dimensions: clampedDims };
+  });
+  //gọi clampDim cho từng kích thước của từng item để đảm bảo không vượt quá MAX_DIMENSION và không nhỏ hơn 1, sau đó trả về một mảng các item đã được chuẩn hóa.
+
+  const containers = rawContainers.map((c) => ({
+    ...c,
+    width: clampDim(c.width, 800),
+    height: clampDim(c.height, 800)
+  }));
+  //gọi clampDim cho từng kích thước của từng container để đảm bảo không vượt quá MAX_DIMENSION và không nhỏ hơn 800, sau đó trả về một mảng các container đã được chuẩn hóa.
+
   const strategy = inputData.strategy ?? inputData.Strategy ?? 'REMAINDER_OPTIMAL';
   const sawKerf = Number(inputData.sawKerf ?? inputData.SawKerf ?? 0);
 
   const rawBoxes = resultData.placedBoxes ?? resultData.PlacedBoxes ?? (Array.isArray(resultData) ? resultData : []);
-  const activeContainers = resultData.containers ?? resultData.Containers ?? containers;
+  const rawActiveContainers = resultData.containers ?? resultData.Containers ?? containers;
+  const activeContainers = rawActiveContainers.map((c) => ({
+    ...c,
+    width: clampDim(c.width, 800),
+    height: clampDim(c.height, 800)
+  }));
+  //gọi clampDim cho từng kích thước của từng active container để đảm bảo không vượt quá MAX_DIMENSION và không nhỏ hơn 800, sau đó trả về một mảng các active container đã được chuẩn hóa.
 
   return {
     historyId: h.historyId ?? h.HistoryId,
@@ -3200,23 +3262,27 @@ function normalizeHistory(h = {}) {
     containers,
     strategy,
     sawKerf,
+    //gọi normalizeBox cho từng box trong mảng placedBoxes để chuẩn hóa dữ liệu, nếu không có thì trả về mảng rỗng.
     placedBoxes: Array.isArray(rawBoxes) ? rawBoxes.map(normalizeBox) : [],
     activeContainers
   };
 }
+//trả về một object chứa các thông tin đã được chuẩn hóa từ bản ghi lịch sử, bao gồm id, tiêu đề, thời gian tạo, mảng items, mảng containers, chiến lược, sawKerf, mảng placedBoxes đã được chuẩn hóa và mảng activeContainers đã được chuẩn hóa.
+
 export async function calculateLayoutApi(items, containers, strategy, sawKerf = 0) {
   const stockSheets = [];
   let sheetIdCounter = 1;
 
   containers.forEach((c) => {
     const qty = Number(c.quantity) || 1;
-    const width = Number(c.width);
-    const height = Number(c.height);
+    const width = clampDim(c.width, 1);
+    const height = clampDim(c.height, 1);
     const name = c.name || 'Tấm phôi';
 
     for (let i = 0; i < qty; i++) {
       stockSheets.push({
         ID: sheetIdCounter++,
+        //cấp id mới, không dùng id do itemtable và container table tạo
         Width: width,
         Height: height,
         Quantity: 1,
@@ -3234,10 +3300,12 @@ export async function calculateLayoutApi(items, containers, strategy, sawKerf = 
     const qty = Number(item.quantity) || 1;
     const shapeConfig = SHAPE_CONFIG[item.shape] || SHAPE_CONFIG[DEFAULT_SHAPE];
     const serialized = JSON.stringify(shapeConfig.toApiPayload(item.dimensions));
+    //serialize thành chuỗi JSON sau đó nhét vào cutting pack, để gửi lên BE
 
     for (let i = 0; i < qty; i++) {
       cuttingPack.push(serialized);
     }
+    //nhét vào cutting pack
   });
 
   const payload = {
@@ -3259,6 +3327,7 @@ export async function calculateLayoutApi(items, containers, strategy, sawKerf = 
   }
 
   const result = await response.json();
+  //chuyển đổi JSON về thành object
   const rawBoxes = result?.data || result || [];
 
   return {
@@ -3271,6 +3340,7 @@ export async function calculateLayoutApi(items, containers, strategy, sawKerf = 
       quantity: 1
     }))
   };
+  //kết quả trả về cuối cùng của api
 }
 
 export async function registerApi(email, password) {
@@ -3338,19 +3408,31 @@ const AUTO_COLORS = [
 
 // Không gian tọa độ chuẩn của SVG để tránh giới hạn float/CTM của trình duyệt
 const SVG_RENDER_BASE = 1000;
-
+//hàm lấy kích thước 1 ô lưới dựa trên kích thước lớn nhất của tấm và số ô lưới mục tiêu (mặc định là 25).
 function getAdaptiveGridStep(maxDimension, targetCells = 25) {
   if (!maxDimension || maxDimension <= 0) return 10;
   const rawStep = maxDimension / targetCells;
+  //chia lấy bước thô
   const magnitude = Math.pow(10, Math.floor(Math.log10(rawStep) + 1e-9));
+  //tính xem 32 lớn cỡ 10 mũ mấy, lấy phần nguyên của số mũ đó
+  //lấy 10 mũ ngươc lại cho số nguyên mới có -> hàng chục của rawStep
+  //+ 1e-9 để khử sai số dấu phẩy, để math.floor không bị trừ 1 khi log10 ra đúng bậc
+  //tính xem số đầu vào đi cùng với hàng chục trăm hay nghìn
   const normalized = rawStep / magnitude;
+  //chia lấy phần nguyên của rawStep cho hàng chục, ví dụ 32 / 10 = 3.2, 320 / 100 = 3.2, 3200 / 1000 = 3.2
+
 
   let niceFactor = 10;
   if (normalized <= 1.5) niceFactor = 1;
   else if (normalized <= 3.5) niceFactor = 2;
   else if (normalized <= 7.5) niceFactor = 5;
-
+  //chọn hệ số làm tròn để có bước lưới đẹp hơn, ví dụ 1, 2, 5, 10, 20, 50, 100...
+ 
   return Math.max(1, niceFactor * magnitude);
+  //sau đó trả lại phần chục hoặc trăm hoặc nghìn tương ứng với số đầu vào ban đầu
+  //kết quả thu được là một số đẹp, ví dụ 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000...
+
+
 }
 
 export default function PreviewPanel() {
@@ -3371,48 +3453,73 @@ export default function PreviewPanel() {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+  //lắng nghe sự kiện click chuột ra ngoài dropdown để đóng dropdown khi click ra ngoài
 
   const hasResults = placedBoxes.length > 0 && containers.length > 0;
+  //kiểm tra xem có kết quả xếp chưa, nếu có thì mới hiển thị tấm và chi tiết
   const safeSheetIndex = selectedSheetIndex < containers.length ? selectedSheetIndex : 0;
-
+  //nếu selectedSheetIndex vượt quá số lượng tấm, thì mặc định chọn tấm đầu tiên
   const currentSheet = hasResults ? containers[safeSheetIndex] : null;
+  //lấy tấm hiện tại dựa trên selectedSheetIndex, nếu không có kết quả thì currentSheet = null
   const sheetW = currentSheet ? Number(currentSheet.width) || 800 : 800;
+  //lấy chiều rộng tấm hiện tại, nếu không có kết quả thì mặc định là 800
   const sheetH = currentSheet ? Number(currentSheet.height) || 800 : 800;
+  //lấy chiều cao tấm hiện tại, nếu không có kết quả thì mặc định là 800
   const currentSheetId = currentSheet?.id ?? safeSheetIndex + 1;
+  //lấy id của tấm hiện tại, nếu không có kết quả thì mặc định là safeSheetIndex + 1
 
   const currentSheetBoxes = useMemo(
     () => (hasResults ? placedBoxes.filter((box) => box.stockSheetId === currentSheetId) : []),
     [hasResults, placedBoxes, currentSheetId]
   );
+  //lọc riêng ra những chi tiết thuôc tấm phôi đang được chọn
 
+  //hàm lấy danh sách chi tiết trên tấm hiện tại
   const packedSummary = useMemo(() => {
     const counts = new Map();
+    //tạo dữ liệu dạng key-value để đếm số lượng chi tiết cùng loại trên tấm hiện tại
     currentSheetBoxes.forEach((box) => {
       const label = getBoxDescription(box);
       counts.set(label, (counts.get(label) || 0) + 1);
+      //đếm số lần xuất hiện của chi tiết đó
     });
     return Array.from(counts.entries());
+    // chuyển đổi Map thành mảng các cặp [label, count] để hiển thị trong dropdown
   }, [currentSheetBoxes]);
+  //use memo để tính toán danh sách chi tiết đã xếp trên tấm hiện tại, tránh tính toán lại khi không cần thiết
 
+
+  //hàm cấp màu cho kích thước khác nhau 
   const sizeColorMap = useMemo(() => {
     const map = new Map();
     placedBoxes.forEach(({ width: w, height: h }) => {
       if (!w || !h) return;
       const key = `${Math.min(w, h)}x${Math.max(w, h)}`;
+      //cạnh nhỏ luôn đứng trước
       if (!map.has(key)) {
         map.set(key, AUTO_COLORS[map.size % AUTO_COLORS.length]);
+        //nếu vượt 12 loại màu thì tự động chia phần dư để đổi sang màu khác
       }
     });
     return map;
   }, [placedBoxes]);
 
-  const usedArea = currentSheetBoxes.reduce((sum, box) => sum + box.width * box.height, 0);
+  //tính tổng diện tích sử dụng
+  let usedArea = 0;
+  for (const box of currentSheetBoxes) {
+  const boxArea = box.width * box.height;
+  usedArea += boxArea;
+  }
+  //làm tròn diện tích sử dụng
   const roundedUsedArea = Math.round(usedArea * 100) / 100;
+  //diện tích tấm phôi
   const totalSheetArea = sheetW * sheetH;
+  //hiệu xuất bằng diện tích sử dụng chia diện tích phôi
   const efficiency = hasResults && totalSheetArea > 0
     ? ((usedArea / totalSheetArea) * 100).toFixed(2)
     : '0.00';
 
+    //hàm xuất pdf
  const handleExportPDF = async () => {
     if (!userSession) {
       showToast('Bạn cần phải đăng nhập để xuất file PDF!', 'warning');
@@ -3434,13 +3541,20 @@ export default function PreviewPanel() {
 
   // Quy đổi toàn bộ kích thước thực (cm) sang không gian vẽ chuẩn 0..1000
   const maxDim = Math.max(sheetW, sheetH);
+  //lấy chiều dài lớn nhất
   const renderScale = SVG_RENDER_BASE / maxDim;
+  //tính hệ số thu phóng bằng 1000/ maxdim, 
   const renderW = sheetW * renderScale;
+  //nhân với tỉ lệ
   const renderH = sheetH * renderScale;
+  //nhân với tỉ lệ
   const pad = SVG_RENDER_BASE * 0.01;
+  //khoảng trống lề bao quanh phôi
 
   const gridStepCm = getAdaptiveGridStep(maxDim);
+  //gọi hàm getAdaptiveGridStep để tính kích thước 1 ô
   const renderGridStep = gridStepCm * renderScale;
+  //nhân với tỉ lệ để hiển thị đồng bộ
 
 
   return (

@@ -1,5 +1,5 @@
 import React from 'react';
-import { SHAPE_CONFIG, SHAPE_LIST, DEFAULT_SHAPE } from '../constants/shapes';
+import { SHAPE_CONFIG, SHAPE_LIST, DEFAULT_SHAPE, MAX_DIMENSION } from '../constants/shapes';
 import { usePacking } from '../context/PackingContext';
 import './PackingTables.css';
 
@@ -41,6 +41,7 @@ export default function ItemsTable() {
 
   const handleDimensionChange = (id, key, value) => {
     if (value !== '' && !/^\d*\.?\d{0,2}$/.test(value)) return;
+    if (value !== '' && Number(value) > MAX_DIMENSION) return;
     //id = id của item, key = w/h/d/a/rx/ry, value = giá trị mới
     // d*: Phần nguyên — cho phép 0 hoặc nhiều chữ số (0–9)
     // .?: Dấu chấm thập phân — dấu chấm \. có thể xuất hiện 0 hoặc 1 lần
@@ -61,7 +62,7 @@ export default function ItemsTable() {
     //chuyển thành số thực vì thẻ input luôn trả về chuỗi
     const parsed = parseFloat(value);
     const validValue = !isNaN(parsed) && parsed > 0
-      ? Math.round(parsed * 100) / 100
+      ? Math.min(MAX_DIMENSION, Math.round(parsed * 100) / 100)
       : 1;
     //nếu là số và lớn hơn 0 thì làm tròn đến 2 chữ số thập phân, còn không thì gán giá trị mặc định là 1
     setItems(
@@ -99,7 +100,7 @@ export default function ItemsTable() {
             {field.separator && (
               <span style={{ color: '#94a3b8' }}>{field.separator}</span>
             )}
-           <input
+            <input
               type="text"
               inputMode="decimal"
               value={item.dimensions[field.key] ?? ''}

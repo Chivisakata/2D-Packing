@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useCallback } from 'react';
-import { DEFAULT_SHAPE, SHAPE_CONFIG } from '../constants/shapes';
+import { DEFAULT_SHAPE, SHAPE_CONFIG, MAX_DIMENSION } from '../constants/shapes';
 import { calculateLayoutApi, saveHistoryApi } from '../services/apiService';
 
 const PackingContext = createContext(null);
@@ -21,12 +21,12 @@ const createDefaultContainers = () => [
 const expandContainers = (list = []) => {
   const expanded = [];
   let sheetIdCounter = 1;
-  //Tạo mảng để chứa từng tấm phôi riêng lẻ
+  //tạo mảng cho từng tấm phôi riêng lẻ
 
   list.forEach((c) => {
     const qty = Number(c.quantity) || 1;
-    const width = Number(c.width) || 800;
-    const height = Number(c.height) || 800;
+    const width = Math.min(MAX_DIMENSION, Number(c.width) || 800);
+    const height = Math.min(MAX_DIMENSION, Number(c.height) || 800);
     const name = c.name || 'Tấm phôi';
 
     for (let i = 0; i < qty; i++) {
@@ -39,7 +39,7 @@ const expandContainers = (list = []) => {
       });
     }
   });
-  //duyệt qua từng tấm phôi và nhân số lượng tấm riêng lẻ dựa trên số lượng
+  //tạo ra từng tấm phôi riêng lẻ dựa trên số lượng của từng tấm trong danh sách ban đầu, mỗi tấm được gán một id duy nhất và tên hiển thị.
 
   return expanded;
 };
@@ -57,6 +57,7 @@ export function PackingProvider({ children }) {
   });
   //cho đoạn khởi tạo session từ localStorage để giữ trạng thái đăng nhập của người dùng khi tải lại trang
   //đặt chúng vào useState để React quản lý trạng thái của chúng và không bị gọi lại khi component re-render
+  //children là các component con được bọc bởi PackingProvider, cho phép chúng truy cập vào context và sử dụng các giá trị và hàm xử lý được cung cấp.
 
   const [toast, setToast] = useState(null);
   const [items, setItems] = useState(createDefaultItems);
@@ -66,6 +67,7 @@ export function PackingProvider({ children }) {
   const [sawKerf, setSawKerf] = useState(0);
   const [placedBoxes, setPlacedBoxes] = useState([]);
   const [loading, setLoading] = useState(false);
+  //set loading để vô hiệu hóa nút tối ưu hóa trong khi đang tính toán, tránh việc người dùng nhấn nhiều lần gây ra lỗi hoặc kết quả không chính xác.
 
   const showToast = useCallback((message, type = 'success') => {
     setToast({ message, type });
@@ -115,6 +117,7 @@ const login = useCallback((user) => {
     showToast('Bạn cần đăng nhập để lưu kết quả!', 'warning');
     return;
   }
+  //dùng ? để kiểm tra userSession có tồn tại và có userId hay không, nếu không thì hiển thị thông báo yêu cầu đăng nhập.
 
   try {
     const now = new Date();

@@ -1,6 +1,8 @@
 /* ==========================================
    CHÂN TRANG (FOOTER)
    ========================================== */
+
+/* Khung bao ngoài cùng của footer: nền trắng, viền trên mờ và tự động đẩy xuống đáy trang */
 .site-footer {
   background-color: #ffffff;
   border-top: 1px solid #e2e8f0;
@@ -10,6 +12,7 @@
   margin-top: auto;
 }
 
+/* Khung chứa nội dung bên trong: giới hạn chiều rộng tối đa và chia thành 3 cột không đều nhau */
 .footer-container {
   max-width: 1600px;
   margin: 0 auto;
@@ -18,12 +21,14 @@
   gap: 3rem;
 }
 
+/* Từng cột trong footer: xếp các thành phần bên trong theo chiều dọc */
 .footer-col {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
 }
 
+/* Tiêu đề in đậm của mỗi cột */
 .footer-col h3 {
   font-size: 1.15rem;
   font-weight: 800;
@@ -31,6 +36,7 @@
   margin-bottom: 0.25rem;
 }
 
+/* Danh sách liên kết/thông tin trong cột: bỏ dấu chấm đầu dòng và xếp dọc cách đều nhau */
 .footer-col ul {
   list-style: none;
   padding: 0;
@@ -40,12 +46,14 @@
   gap: 0.65rem;
 }
 
+/* Định dạng chữ cho từng mục trong danh sách */
 .footer-col li {
   font-size: 0.925rem;
   color: #475569;
   line-height: 1.5;
 }
 
+/* Định dạng chữ và bỏ gạch chân cho các đường link trong cột */
 .footer-col a {
   color: #475569;
   text-decoration: none;
@@ -54,10 +62,12 @@
   transition: color 0.15s ease;
 }
 
+/* Đổi màu link sang xanh dương khi di chuột qua */
 .footer-col a:hover {
   color: #3b82f6;
 }
 
+/* Đoạn văn bản giới thiệu ngắn về trang web */
 .footer-desc {
   color: #64748b;
   font-size: 0.925rem;
@@ -65,6 +75,7 @@
   margin: 0;
 }
 
+/* Dòng chữ bản quyền cỡ nhỏ màu xám nhạt */
 .footer-copyright {
   color: #94a3b8;
   font-size: 0.85rem;
@@ -73,6 +84,7 @@
   margin: 0;
 }
 
+/* Responsive cho màn hình máy tính bảng (dưới 1024px): chuyển bố cục thành 2 cột bằng nhau */
 @media (max-width: 1024px) {
   .footer-container {
     grid-template-columns: repeat(2, 1fr);
@@ -80,6 +92,7 @@
   }
 }
 
+/* Responsive cho màn hình điện thoại (dưới 640px): xếp tất cả thành 1 cột dọc duy nhất */
 @media (max-width: 640px) {
   .footer-container {
     grid-template-columns: 1fr;

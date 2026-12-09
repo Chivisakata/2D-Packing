@@ -1,4 +1,5 @@
 import React from 'react';
+import { MAX_DIMENSION } from '../constants/shapes';
 import { usePacking } from '../context/PackingContext';
 import './PackingTables.css';
 
@@ -31,6 +32,7 @@ export default function ContainersTable() {
           return { ...c, quantity: value === '' ? '' : Math.max(1, Math.floor(Number(value))) };
         }
         if (value !== '' && !/^\d*\.?\d{0,2}$/.test(value)) return c;
+        if (value !== '' && Number(value) > MAX_DIMENSION) return c;
         return { ...c, [field]: value };
       })
     );
@@ -39,7 +41,7 @@ export default function ContainersTable() {
   const handleContainerBlur = (id, field, value) => {
     const parsed = parseFloat(value);
     const validValue = !isNaN(parsed) && parsed > 0
-      ? Math.round(parsed * 100) / 100
+      ? Math.min(MAX_DIMENSION, Math.round(parsed * 100) / 100)
       : 1;
 
     setContainers(
@@ -76,30 +78,30 @@ export default function ContainersTable() {
                       className="input-name"
                     />
                   </td>
-                 <td>
-                  <input
-                    type="text"
-                    inputMode="decimal"
-                    value={container.width ?? ''}
-                    onChange={(e) => handleUpdateContainer(container.id, 'width', e.target.value)}
-                    onBlur={(e) => handleContainerBlur(container.id, 'width', e.target.value)}
-                    onFocus={(e) => e.target.select()}
-                    className="input-style"
-                    style={{ width: '64px' }}
-                  />
-                </td>
-                <td>
-                  <input
-                    type="text"
-                    inputMode="decimal"
-                    value={container.height ?? ''}
-                    onChange={(e) => handleUpdateContainer(container.id, 'height', e.target.value)}
-                    onBlur={(e) => handleContainerBlur(container.id, 'height', e.target.value)}
-                    onFocus={(e) => e.target.select()}
-                    className="input-style"
-                    style={{ width: '64px' }}
-                  />
-                </td>
+                  <td>
+                    <input
+                      type="text"
+                      inputMode="decimal"
+                      value={container.width ?? ''}
+                      onChange={(e) => handleUpdateContainer(container.id, 'width', e.target.value)}
+                      onBlur={(e) => handleContainerBlur(container.id, 'width', e.target.value)}
+                      onFocus={(e) => e.target.select()}
+                      className="input-style"
+                      style={{ width: '76px' }}
+                    />
+                  </td>
+                  <td>
+                    <input
+                      type="text"
+                      inputMode="decimal"
+                      value={container.height ?? ''}
+                      onChange={(e) => handleUpdateContainer(container.id, 'height', e.target.value)}
+                      onBlur={(e) => handleContainerBlur(container.id, 'height', e.target.value)}
+                      onFocus={(e) => e.target.select()}
+                      className="input-style"
+                      style={{ width: '76px' }}
+                    />
+                  </td>
                   <td>
                     <input
                       type="number"

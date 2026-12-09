@@ -1,6 +1,7 @@
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 
+//Khử dấu tiếng Việt
 const removeAccents = (str = '') =>
   String(str)
     .normalize('NFD')
@@ -15,32 +16,11 @@ export async function exportLayoutToPdf({ element, sheetW, sheetH, sheetName, gr
     scale: 1.5,
     useCORS: true,
     backgroundColor: '#ffffff',
-    logging: false,
-    onclone: (clonedDoc) => {
-      const svg = clonedDoc.querySelector('#canvasSheet');
-      if (!svg) return;
-
-      svg.style.backgroundColor = '#ffffff';
-
-      const gridPath = svg.querySelector('pattern#grid path');
-      if (gridPath) gridPath.setAttribute('stroke', '#cbd5e1');
-
-      svg.querySelectorAll('polygon, ellipse, circle, rect').forEach((shape) => {
-        const currentFill = shape.getAttribute('fill');
-        if (currentFill === 'url(#grid)') return;
-
-        if (currentFill !== 'none') {
-          shape.setAttribute('fill', '#ffffff');
-          shape.setAttribute('fill-opacity', '1');
-        }
-        shape.setAttribute('stroke', '#000000');
-        shape.setAttribute('stroke-width', '1.5');
-        shape.setAttribute('vector-effect', 'non-scaling-stroke');
-      });
-    }
+    logging: false
   });
 
   const imgData = canvas.toDataURL('image/jpeg', 0.7);
+  //xuất ảnh vừa chụp thành JPEG
   const pdf = new jsPDF({
     orientation: sheetW >= sheetH ? 'landscape' : 'portrait',
     unit: 'mm',
@@ -49,8 +29,11 @@ export async function exportLayoutToPdf({ element, sheetW, sheetH, sheetName, gr
   });
 
   const pdfWidth = pdf.internal.pageSize.getWidth();
+  //lấy chiều rộng thực của tờ a4
   const pdfHeight = pdf.internal.pageSize.getHeight();
+  //lấy chiều cao thực của tờ a4
   const ratio = Math.min((pdfWidth - 30) / canvas.width, (pdfHeight - 44) / canvas.height);
+  //-30 lề ngang và 44 lề dọc 
 
   const finalWidth = canvas.width * ratio;
   const finalHeight = canvas.height * ratio;
@@ -80,5 +63,6 @@ export async function exportLayoutToPdf({ element, sheetW, sheetH, sheetName, gr
   }
 
   pdf.addImage(imgData, 'JPEG', xOffset, 28, finalWidth, finalHeight);
+  //dán ảnh vừa chụp vào pdf
   pdf.save(`So_Do_Cat_${safeSheetName.replace(/\s+/g, '_')}.pdf`);
 }

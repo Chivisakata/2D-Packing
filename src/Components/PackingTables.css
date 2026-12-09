@@ -1,6 +1,8 @@
 /* ==========================================
    STYLE CHO CẢ 2 KHUNG (CONTAINER CHUNG)
    ========================================== */
+
+/* Khung thẻ card trắng chung: bo góc, viền mờ, đổ bóng nhẹ và đẩy nội dung đầu/cuối cách xa nhau */
 .packing-card {
   width: 100%;
   background-color: #ffffff;
@@ -14,14 +16,17 @@
   box-sizing: border-box;
 }
 
+/* Cố định chiều cao cho khung danh sách phôi cần cắt */
 .packing-card.items-card {
   height: 430px;
 }
 
+/* Cố định chiều cao cho khung danh sách tấm nguyên liệu */
 .packing-card.containers-card {
   height: 330px;
 }
 
+/* Tiêu đề in đậm căn giữa ở đầu mỗi khung thẻ */
 .card-title {
   font-size: 1.125rem;
   font-weight: 800;
@@ -33,24 +38,30 @@
 /* ==========================================
    STYLE CHO BẢNG DỮ LIỆU (TABLE)
    ========================================== */
+
+/* Khung bọc bảng: tự động hiện thanh cuộn ngang nếu màn hình nhỏ không đủ chỗ */
 .table-wrapper {
   overflow-x: auto;
 }
 
+/* Giới hạn chiều cao tối đa vùng cuộn bảng của khung danh sách phôi */
 .items-card .table-wrapper {
   max-height: 310px;
 }
 
+/* Giới hạn chiều cao tối đa vùng cuộn bảng của khung danh sách tấm nguyên liệu */
 .containers-card .table-wrapper {
   max-height: 200px;
 }
 
+/* Bảng dữ liệu chính: trải rộng hết khung chứa, căn giữa chữ và gộp đường viền ô */
 .custom-table {
   width: 100%;
   text-align: center;
   border-collapse: collapse;
 }
 
+/* Tiêu đề cột của bảng: chữ nhỏ in đậm, có đường kẻ ngang mờ bên dưới */
 .custom-table th {
   font-size: 0.75rem;
   font-weight: 700;
@@ -59,15 +70,18 @@
   padding-bottom: 8px;
 }
 
+/* Khoảng cách lề bên trong các ô dữ liệu của bảng */
 .custom-table td {
   padding: 8px 4px;
 }
 
+/* Nền xám rất nhạt cho từng hàng dữ liệu trong bảng */
 .custom-table tbody tr {
   background-color: rgba(248, 250, 252, 0.6);
   transition: background-color 0.2s;
 }
 
+/* Đậm nền hàng dữ liệu lên một chút khi di chuột qua */
 .custom-table tbody tr:hover {
   background-color: rgba(241, 245, 249, 0.8);
 }
@@ -75,6 +89,8 @@
 /* ==========================================
    STYLE INPUT & SELECT
    ========================================== */
+
+/* Ô nhập số và hộp chọn dropdown cỡ nhỏ dùng trong bảng */
 .input-style, .select-style {
   background-color: #ffffff;
   border: 1px solid #cbd5e1;
@@ -87,10 +103,12 @@
   text-align: center;
 }
 
+/* Đổi viền sang màu xanh dương khi bấm chuột vào ô nhập/chọn */
 .input-style:focus, .select-style:focus {
   border-color: #3b82f6;
 }
 
+/* Ô nhập tên không viền, trong suốt trông giống văn bản bình thường */
 .input-name {
   width: 100%;
   background: transparent;
@@ -103,6 +121,7 @@
   padding: 2px 4px;
 }
 
+/* Hiện nền trắng và gạch chân mờ khi người dùng bấm vào để sửa tên */
 .input-name:focus {
   border-bottom-color: #cbd5e1;
   background-color: #ffffff;
@@ -111,6 +130,8 @@
 /* ==========================================
    STYLE NÚT BẤM (BUTTONS)
    ========================================== */
+
+/* Nút thêm dòng mới màu đen than */
 .btn-add {
   background-color: #0f172a;
   color: #ffffff;
@@ -122,14 +143,17 @@
   transition: all 0.2s;
 }
 
+/* Đổi màu nút thêm sang xám đen nhạt hơn khi di chuột qua */
 .btn-add:hover {
   background-color: #1e293b;
 }
 
+/* Hiệu ứng thu nhỏ nhẹ nút thêm khi click */
 .btn-add:active {
   transform: scale(0.95);
 }
 
+/* Nút xóa dòng màu đỏ (mặc định tàng hình để bảng gọn gàng) */
 .btn-delete {
   background: none;
   border: none;
@@ -142,15 +166,18 @@
   padding: 2px 6px;
 }
 
+/* Chỉ hiện nút xóa khi di chuột vào hàng dữ liệu tương ứng */
 .custom-table tbody tr:hover .btn-delete {
   opacity: 1;
 }
 
+/* Đậm màu đỏ và phóng to nhẹ nút xóa khi di chuột trực tiếp vào nó */
 .btn-delete:hover {
   color: #dc2626;
   transform: scale(1.15);
 }
 
+/* Class tiện ích dùng để căn giữa các phần tử nằm ngang hàng nhau */
 .flex-center {
   display: flex;
   align-items: center;
@@ -161,6 +188,8 @@
 /* ==========================================
    KHUNG PHƯƠNG ÁN TỐI ƯU CẮT (BOX 3)
    ========================================== */
+
+/* Khung thẻ card trắng chứa các tùy chọn thuật toán tối ưu */
 .options-card {
   width: 100%;
   background-color: #ffffff;
@@ -171,6 +200,7 @@
   box-sizing: border-box;
 }
 
+/* Tiêu đề khung tùy chọn, căn ngang hàng với icon */
 .options-title {
   font-size: 1rem;
   font-weight: 800;
@@ -181,16 +211,19 @@
   gap: 8px;
 }
 
+/* Tô màu xanh dương cho icon nằm trong tiêu đề */
 .options-title i {
   color: #3b82f6;
 }
 
+/* Danh sách xếp dọc các thẻ phương án lựa chọn */
 .options-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
+/* Từng thẻ phương án lựa chọn có viền bo góc, cho phép click toàn bộ vùng thẻ */
 .option-item {
   display: flex;
   align-items: flex-start;
@@ -202,15 +235,18 @@
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
+/* Đổi nền thẻ phương án sang xám rất nhạt khi di chuột qua */
 .option-item:hover {
   background-color: #f8fafc;
 }
 
+/* Làm nổi bật thẻ phương án đang được chọn bằng viền và nền xanh dương nhạt */
 .option-item.active {
   border-color: #bfdbfe;
   background-color: rgba(239, 246, 255, 0.5);
 }
 
+/* Tùy chỉnh màu sắc và kích thước nút chọn tròn (radio button) */
 .option-item input[type="radio"] {
   margin-top: 2px;
   accent-color: #3b82f6;
@@ -219,6 +255,7 @@
   cursor: pointer;
 }
 
+/* Tên phương án tối ưu in đậm */
 .option-label-title {
   font-weight: 700;
   color: #0f172a;
@@ -226,6 +263,7 @@
   font-size: 0.875rem;
 }
 
+/* Đoạn mô tả giải thích ngắn nằm dưới tên phương án */
 .option-label-desc {
   color: #64748b;
   font-size: 0.75rem;
@@ -235,6 +273,8 @@
 /* ==========================================
    BỘ NÚT HÀNH ĐỘNG (ACTION BUTTONS)
    ========================================== */
+
+/* Nhóm xếp dọc các nút bấm chức năng chính ở cuối bảng điều khiển */
 .action-buttons-group {
   width: 100%;
   display: flex;
@@ -243,6 +283,7 @@
   padding-top: 4px;
 }
 
+/* Nút đặt lại/làm mới dữ liệu (nền trắng, viền xám nhạt) */
 .btn-action-reset {
   width: 100%;
   background-color: #ffffff;
@@ -257,14 +298,17 @@
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
+/* Đổi nền nút làm mới sang xám nhạt khi di chuột qua */
 .btn-action-reset:hover {
   background-color: #f1f5f9;
 }
 
+/* Hiệu ứng lún nhẹ nút làm mới khi click */
 .btn-action-reset:active {
   transform: scale(0.98);
 }
 
+/* Nút chạy thuật toán tối ưu cỡ lớn nổi bật màu đen than, chữ in hoa */
 .btn-action-optimize {
   width: 100%;
   background-color: #0f172a;
@@ -281,24 +325,29 @@
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
 
+/* Đổi màu nút tối ưu sang xám đen nhạt hơn khi di chuột qua */
 .btn-action-optimize:hover {
   background-color: #1e293b;
 }
 
+/* Hiệu ứng lún nhẹ nút tối ưu khi click */
 .btn-action-optimize:active {
   transform: scale(0.98);
 }
 
+/* Ẩn 2 mũi tên tăng/giảm số mặc định trên trình duyệt Chrome, Safari, Edge */
 .input-style::-webkit-outer-spin-button,
 .input-style::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
 
+/* Ẩn 2 mũi tên tăng/giảm số mặc định trên trình duyệt Firefox */
 .input-style[type="number"] {
   -moz-appearance: textfield;
 }
 
+/* Nút lưu kết quả cỡ lớn màu xanh lá, chữ in hoa */
 .btn-action-save {
   width: 100%;
   background-color: #10b981;
@@ -315,10 +364,12 @@
   box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2);
 }
 
+/* Đổi màu nút lưu sang xanh lá đậm hơn khi di chuột qua */
 .btn-action-save:hover {
   background-color: #059669;
 }
 
+/* Hiệu ứng lún nhẹ nút lưu khi click */
 .btn-action-save:active {
   transform: scale(0.98);
 }
